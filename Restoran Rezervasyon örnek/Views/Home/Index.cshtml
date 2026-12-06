@@ -1,0 +1,88 @@
+﻿@{
+    ViewBag.Title = "Ana Sayfa";
+}
+
+<div class="home-page">
+    <section class="home-hero">
+        <div class="row">
+            <div class="col-md-7 home-hero-copy">
+                <p class="home-eyebrow ">SOFRA RESTORAN</p>
+                <h1>Lezzetli bir akşam için masan hazır.</h1>
+                <p class="home-lead">
+                    Günlük hazırlanan lezzetlerimizi keşfet; sevdiklerinle
+                    paylaşacağın güzel bir masa için yerini ayırt.
+                </p>
+
+                <div class="home-actions">
+                    @Html.ActionLink("Masa ayırt", "Login", "Account", null,
+                   new { @class = "btn btn-primary" })
+                    @Html.ActionLink("Menüye göz at", "Index", "Menu", null,
+         new { @class = "home-menu-link" })
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="featured-dish">
+                    <div class="featured-dish-art">
+                        <span>GÜNÜN ÖNERİSİ</span>
+                        <div class="featured-plate"></div>
+                    </div>
+                    <div class="featured-dish-info">
+                        <div>
+                            <h3>Fırın makarna</h3>
+                            <p>Günün mutfağından sıcak bir öneri</p>
+                        </div>
+                        <strong>₺245</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="one-cikanlar" class="menu-preview">
+        <div class="menu-heading">
+            <p class="home-eyebrow">MENÜDEN SEÇKİLER</p>
+            <h2>Öne çıkan lezzetler</h2>
+            <p>Menümüzden birkaç sevilen seçenek.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <article class="menu-card">
+                    <span class="menu-category">Ana yemek</span>
+                    <h3>Ev yapımı mantı</h3>
+                    <p>Yoğurt ve tereyağlı sosla servis edilir.</p>
+                    <strong class="menu-price">₺260</strong>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="menu-card">
+                    <span class="menu-category">Izgara</span>
+                    <h3>Izgara tavuk</h3>
+                    <p>Mevsim garnitürü ve pilav ile sunulur.</p>
+                    <strong class="menu-price">₺320</strong>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="menu-card">
+                    <span class="menu-category">Tatlı</span>
+                    <h3>Fırın sütlaç</h3>
+                    <p>Günün tatlısı, fırından yeni çıkmış.</p>
+                    <strong class="menu-price">₺145</strong>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="reservation-callout">
+        <div>
+            <p class="home-eyebrow">SOFRADA YERİN OLSUN</p>
+            <h2>Sevdiklerinle aynı masada buluş.</h2>
+            <p>Tarih ve kişi sayısını seçerek rezervasyon oluştur.</p>
+        </div>
+        @Html.ActionLink("Rezervasyon oluştur", "Login", "Account", null,
+         new { @class = "btn btn-primary" })
+    </section>
+</div>

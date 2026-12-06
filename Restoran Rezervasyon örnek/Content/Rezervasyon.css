@@ -1,0 +1,53 @@
+﻿
+.reservation-page {
+    max-width: 1060px;
+    margin: 32px auto 48px;
+    padding: 0 16px;
+}
+
+    .reservation-page .form-control {
+        width: 100%;
+        max-width: none;
+        height: 44px;
+        border: 1px solid #d8cec4;
+        border-radius: 8px;
+    }
+
+    .reservation-page textarea.form-control {
+        height: auto;
+        min-height: 96px;
+    }
+
+    .reservation-page .card {
+        border: 1px solid #e6dbd0;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(50, 35, 25, 0.08);
+        overflow: hidden;
+    }
+
+    .reservation-page .card-header {
+        background-color: #fff8f1 !important;
+        border-bottom: 1px solid #efe4d6;
+        padding: 20px 24px;
+    }
+
+    .reservation-page .card-body {
+        padding: 24px;
+    }
+
+    .reservation-page label {
+        color: #503128;
+        font-weight: 600;
+    }
+
+    .reservation-page .form-group {
+        margin-bottom: 16px;
+    }
+
+    .reservation-page .card.bg-light {
+        background-color: #f3e9df !important;
+    }
+    .reservation-page .form-control {
+        width: 100%;
+        max-width: none;
+    }

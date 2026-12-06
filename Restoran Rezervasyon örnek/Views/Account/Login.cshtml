@@ -1,0 +1,47 @@
+﻿@section styles {
+    <link href="@Url.Content("~/Content/Login.css")" rel="stylesheet" />
+}
+
+<div class="login-page">
+    <div class="card login-card">
+        <div class="card-body">
+            <p class="login-eyebrow">SOFRA RESTORAN</p>
+            <h1>Giriş yap</h1>
+            <p class="text-muted">
+                Rezervasyon ve siparişlerini takip etmek için hesabına giriş yap.
+            </p>
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    <label for="kullaniciAdi">E-posta veya kullanıcı adı</label>
+                    <input id="kullaniciAdi" name="KullaniciAdi"
+                           type="text" class="form-control"
+                           placeholder="E-posta adresini yaz" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="sifre">Şifre</label>
+                    <input id="sifre" name="Sifre"
+                           type="password" class="form-control"
+                           placeholder="Şifreni yaz" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary login-button">
+                    Giriş yap
+                </button>
+            }
+
+            <p class="login-note">
+                Rezervasyon oluşturmak için hesabınla giriş yapmalısın.
+            </p>
+
+            <a href="@Url.Action("Index", "Home")" class="login-home-link">
+                Ana sayfaya dön
+            </a>
+        </div>
+    </div>
+</div>

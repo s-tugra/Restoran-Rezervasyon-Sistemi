@@ -1,0 +1,50 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Yeni masa ekle";
+}
+
+<div class="container py-4">
+    <h1>Yeni masa ekle</h1>
+    <p class="text-muted">Masa bilgilerini doldur.</p>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <div class="mb-3">
+                <label class="form-label">Masa numarası</label>
+                <input type="number" class="form-control" placeholder="Örn. 12" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Kapasite</label>
+                <input type="number" class="form-control" placeholder="Kişi sayısı" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Bölüm</label>
+                <select class="form-select">
+                    <option>Salon</option>
+                    <option>Bahçe</option>
+                    <option>Teras</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Durum</label>
+                <select class="form-select">
+                    <option>Boş</option>
+                    <option>Dolu</option>
+                    <option>Bakımda</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn btn-primary">Masayı ekle</button>
+
+            @Html.ActionLink("Vazgeç", "Index", "Masa", null,
+                new { @class = "btn btn-outline-secondary ms-2" })
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,90 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Admin Paneli";
+}
+
+@section styles {
+    <link href="@Url.Content("~/Content/Admin.css")" rel="stylesheet" />
+}
+
+<div class="admin-page">
+    <section class="admin-welcome">
+        <p class="home-eyebrow">SOFRA RESTORAN · YÖNETİM</p>
+        <h1>Kontrol paneli</h1>
+        <p>Masa, rezervasyon, menü ve sipariş işlemlerini buradan yönet.</p>
+    </section>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-stat-card">
+                <span>Toplam masa</span>
+                <strong>12</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-stat-card">
+                <span>Bugünkü rezervasyon</span>
+                <strong>8</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-stat-card">
+                <span>Bekleyen sipariş</span>
+                <strong>3</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-stat-card">
+                <span>Bugünkü hesap</span>
+                <strong>₺4.850</strong>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="admin-section-title">Yönetim bölümleri</h2>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-module-card">
+                <h3>Masa yönetimi</h3>
+                <p>Masaları ve doluluk durumlarını görüntüle.</p><br />
+                @Html.ActionLink("Masa yönetimine git", "Index", "Masa", null,
+    new { @class = "btn btn-primary" })
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-module-card">
+                <h3>Rezervasyon yönetimi</h3>
+                <p>Rezervasyonları listele ve durumlarını güncelle.</p><br />
+                @Html.ActionLink("Rezervasyonları yönet", "Index", "Rezervasyon", null,
+    new { @class = "btn btn-primary" })
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-module-card">
+                <h3>Menü yönetimi</h3>
+                <p>Ürünleri ve fiyatları düzenle.</p><br /><br />
+                @Html.ActionLink("Menüyü yönet", "Yonetim", "Menu", null,
+    new { @class = "btn btn-primary" })
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-module-card">
+                <h3>Sipariş yönetimi</h3>
+                <p>Siparişleri ve hesap toplamlarını takip et.</p><br />
+                @Html.ActionLink("Siparişleri yönet", "Yonetim", "Siparis", null,
+    new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+</div>
+
+

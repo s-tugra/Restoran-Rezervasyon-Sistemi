@@ -1,0 +1,213 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Menü";
+}
+@section scripts {
+    <script src="@Url.Content("~/Scripts/Menu.js")"></script>
+}
+
+@section styles {
+    <link href="@Url.Content("~/Content/Menu.css")" rel="stylesheet" />
+}
+
+<div class="menu-page">
+    <div class="menu-page-header">
+        <p class="home-eyebrow">SOFRA RESTORAN</p>
+        <h1>Menümüz</h1>
+        <p class="text-muted">
+            Mutfağımızdan çıkan sevilen lezzetleri incele.
+        </p>
+    </div>
+
+    <div class="menu-category-pills" role="group" aria-label="Menü kategorileri">
+        <button type="button" class="menu-category-pill active"
+                data-filter="all" aria-pressed="true">
+            Tümü
+        </button>
+        <button type="button" class="menu-category-pill"
+                data-filter="baslangic" aria-pressed="false">
+            Başlangıç
+        </button>
+        <button type="button" class="menu-category-pill"
+                data-filter="anayemek" aria-pressed="false">
+            Ana yemek
+        </button>
+        <button type="button" class="menu-category-pill"
+                data-filter="tatli" aria-pressed="false">
+            Tatlı
+        </button>
+        <button type="button" class="menu-category-pill"
+                data-filter="icecek" aria-pressed="false">
+            İçecek
+        </button>
+    </div> <br />
+
+    <div class="row">
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="baslangic">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-soup">
+                    <span>Başlangıç</span>
+                </div>
+                <div class="menu-item-body">
+                    <h2>Mercimek çorbası</h2>
+                    <p>Günün çorbası, sıcak servis edilir.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺95</strong>
+                        <button type="button" class="btn btn-primary btn-sm">
+                            Siparişe ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-manti">
+                    <span>Ana yemek</span>
+                </div>
+                <div class="menu-item-body">
+                    <h2>Ev yapımı mantı</h2>
+                    <p>Yoğurt ve tereyağlı sosla sunulur.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺260</strong>
+                        <button type="button" class="btn btn-primary btn-sm">
+                            Siparişe ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-grill">
+                    <span>Ana yemek</span>
+                </div>
+                <div class="menu-item-body">
+                    <h2>Izgara tavuk</h2>
+                    <p>Mevsim garnitürü ve pilav ile sunulur.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺320</strong>
+                        <button type="button" class="btn btn-primary btn-sm">
+                            Siparişe ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-pasta">
+                    <span>Ana yemek</span>
+                </div>
+                <div class="menu-item-body">
+                    <h2>Fırın makarna</h2>
+                    <p>Fırında kaşarla kızartılarak hazırlanır.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺245</strong>
+                        <button type="button" class="btn btn-primary btn-sm">
+                            Siparişe ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="tatli">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-dessert">
+                    <span>Tatlı</span>
+                </div>
+                <div class="menu-item-body">
+                    <h2>Fırın sütlaç</h2>
+                    <p>Fırından yeni çıkmış, hafif bir tatlı.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺145</strong>
+                        <button type="button" class="btn btn-primary btn-sm">
+                            Siparişe ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="icecek">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-drink">
+                    <span>İçecek</span>
+                </div>
+                <div class="menu-item-body">
+                    <h2>Ev yapımı limonata</h2>
+                    <p>Taze limonlarla hazırlanır.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺75</strong>
+                        <button type="button" class="btn btn-primary btn-sm">
+                            Siparişe ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="baslangic">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-soup"><span>Başlangıç</span></div>
+                <div class="menu-item-body">
+                    <h2>Paçanga böreği</h2>
+                    <p>Pastırma ve kaşarla hazırlanır.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺135</strong>
+                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-grill"><span>Ana yemek</span></div>
+                <div class="menu-item-body">
+                    <h2>Izgara köfte</h2>
+                    <p>Pilav ve mevsim garnitürüyle sunulur.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺295</strong>
+                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="tatli">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-dessert"><span>Tatlı</span></div>
+                <div class="menu-item-body">
+                    <h2>Baklava</h2>
+                    <p>Fıstıklı, küçük porsiyon olarak servis edilir.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺180</strong>
+                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4 mb-4 menu-filter-item" data-category="icecek">
+            <article class="menu-item-card">
+                <div class="menu-item-visual visual-drink"><span>İçecek</span></div>
+                <div class="menu-item-body">
+                    <h2>Ayran</h2>
+                    <p>Soğuk servis edilir.</p>
+                    <div class="menu-item-footer">
+                        <strong>₺45</strong>
+                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</div>
+
+

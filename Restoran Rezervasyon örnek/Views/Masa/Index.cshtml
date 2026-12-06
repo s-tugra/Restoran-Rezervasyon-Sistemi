@@ -1,0 +1,105 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Masa Yönetimi";
+}
+
+@section styles {
+    <link href="@Url.Content("~/Content/Masa.css")" rel="stylesheet" />
+}
+
+<div class="masa-page">
+    <div class="masa-page-heading">
+        <div>
+            <p class="home-eyebrow">YÖNETİM / MASALAR</p>
+            <h1>Masa yönetimi</h1>
+            <p class="text-muted">Masaları ve doluluk durumlarını görüntüle.</p>
+        </div>
+
+        @Html.ActionLink("Yeni masa ekle", "Create", "Masa", null,
+    new { @class = "btn btn-primary" })
+    </div>
+
+    <div class="card masa-list-card">
+        <div class="card-body">
+            <div class="row masa-filters">
+                <div class="col-md-8 mb-3">
+                    <input type="search" class="form-control"
+                           placeholder="Masa numarası veya bölüm ara" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <select class="form-control">
+                        <option>Tüm durumlar</option>
+                        <option>Boş</option>
+                        <option>Rezerve</option>
+                        <option>Dolu</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Masa</th>
+                            <th>Kapasite</th>
+                            <th>Bölüm</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Masa 01</td>
+                            <td>2 kişi</td>
+                            <td>Salon</td>
+                            <td><span class="table-status status-empty">Boş</span></td>
+                            <td>
+                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 1 },
+    new { @class = "btn btn-sm btn-outline-primary" })
+                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Masa 02</td>
+                            <td>4 kişi</td>
+                            <td>Salon</td>
+                            <td><span class="table-status status-reserved">Rezerve</span></td>
+                            <td>
+                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 2 },
+     new { @class = "btn btn-sm btn-outline-primary" })
+                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Masa 03</td>
+                            <td>4 kişi</td>
+                            <td>Teras</td>
+                            <td><span class="table-status status-occupied">Dolu</span></td>
+                            <td>
+                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 3 },
+    new { @class = "btn btn-sm btn-outline-primary" })
+                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Masa 04</td>
+                            <td>6 kişi</td>
+                            <td>Teras</td>
+                            <td><span class="table-status status-empty">Boş</span></td>
+                            <td>
+                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 4 },
+    new { @class = "btn btn-sm btn-outline-primary" })
+                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+

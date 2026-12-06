@@ -1,0 +1,58 @@
+﻿.menu-admin-page {
+    max-width: 1180px;
+    margin: 32px auto 48px;
+    padding: 0 16px;
+}
+
+.menu-admin-heading {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+    .menu-admin-heading h1 {
+        color: #503128;
+        margin-bottom: 6px;
+    }
+
+.menu-admin-page .form-control {
+    max-width: none;
+    width: 100%;
+}
+
+.menu-admin-card {
+    border: 1px solid #e5ded5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(50, 35, 25, 0.06);
+}
+
+.menu-admin-page th {
+    color: #503128;
+    white-space: nowrap;
+}
+
+.product-status {
+    border-radius: 14px;
+    display: inline-block;
+    font-size: 13px;
+    padding: 5px 10px;
+}
+
+.product-active {
+    background-color: #e4f2e8;
+    color: #28623a;
+}
+
+.product-hidden {
+    background-color: #f0ece8;
+    color: #625951;
+}
+
+@media (max-width: 767px) {
+    .menu-admin-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+}

@@ -1,0 +1,109 @@
+﻿@{
+    ViewBag.Title = "Rezervasyon oluştur";
+    @section styles {
+        <link href="@Url.Content("~/Content/Rezervasyon.css")" rel="stylesheet" />
+    }
+}
+
+<div class="reservation-page">
+    <div class="mb-4">
+        <p class="text-uppercase text-danger font-weight-bold small mb-2">
+            SOFRA RESTORAN
+        </p>
+        <h1 class="h2 mb-2">Masa rezervasyonu</h1>
+        <p class="text-muted">
+            Rezervasyon talebin için aşağıdaki bilgileri doldur.
+        </p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h2 class="h5 mb-1">Rezervasyon bilgileri</h2>
+                    <small class="text-muted">Yıldızlı alanların doldurulması gerekir.</small>
+                </div>
+
+                <div class="card-body">
+                    <form>
+
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="adSoyad">Ad Soyad *</label>
+                                <input id="adSoyad" name="AdSoyad" type="text"
+                                       class="form-control"
+                                       placeholder="Örn. Ayşe Yılmaz" required />
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="telefon">Telefon *</label>
+                                <input id="telefon" name="Telefon" type="tel"
+                                       class="form-control"
+                                       placeholder="05xx xxx xx xx" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group col-md-5">
+                                <label for="tarih">Tarih *</label>
+                                <input id="tarih" name="Tarih" type="date"
+                                       class="form-control" required />
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <label for="saat">Saat *</label>
+                                <input id="saat" name="Saat" type="time"
+                                       class="form-control" required />
+                            </div>
+
+                            <div class="form-group col-md-3">
+                                <label for="kisiSayisi">Kişi *</label>
+                                <select id="kisiSayisi" name="KisiSayisi"
+                                        class="form-control" required>
+                                    <option value="">Seç</option>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                    <option>6</option>
+                                </select>
+                            </div>
+                        </div>
+                            
+                        <div class="form-group">
+                            <label for="not">Özel not</label>
+                            <textarea id="not" name="Not" class="form-control"
+                                      rows="3"
+                                      placeholder="Varsa belirtmek istediğin bir şey yaz"></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary">
+                            Rezervasyon talebi oluştur
+                        </button>
+                        <a href="@Url.Action("Index", "Home")"
+                           class="btn btn-outline-secondary ml-2">
+                            Vazgeç
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card bg-light border-0">
+                <div class="card-body">
+                    <h2 class="h5">Rezervasyon hakkında</h2>
+                    <p class="text-muted">
+                        Tarih, saat ve kişi sayısını kontrol ederek talebini gönder.
+                        Restoran onayından sonra rezervasyon durumunu takip edebilirsin.
+                    </p>
+                    <hr />
+                    <p class="small text-muted mb-0">
+                        Rezervasyon talebin, restoran tarafından onaylandıktan sonra kesinleşir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

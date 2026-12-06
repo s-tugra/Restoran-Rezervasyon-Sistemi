@@ -1,0 +1,33 @@
+﻿.menu-form-page {
+    max-width: 900px;
+    margin: 32px auto 48px;
+    padding: 0 16px;
+}
+
+    .menu-form-page h1 {
+        color: #503128;
+    }
+
+.menu-form-card {
+    border: 1px solid #e5ded5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(50, 35, 25, 0.06);
+}
+
+    .menu-form-card .card-body {
+        padding: 26px;
+    }
+
+.menu-form-page .form-control {
+    max-width: none;
+    width: 100%;
+}
+
+.menu-form-page label {
+    color: #503128;
+    font-weight: 600;
+}
+
+.menu-form-page textarea.form-control {
+    height: auto;
+}

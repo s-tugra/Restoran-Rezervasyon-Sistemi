@@ -1,0 +1,108 @@
+﻿.menu-page {
+    max-width: 1180px;
+    margin: 32px auto 48px;
+    padding: 0 16px;
+}
+
+.menu-page-header {
+    margin-bottom: 24px;
+}
+
+    .menu-page-header h1 {
+        color: #503128;
+        margin-bottom: 8px;
+    }
+
+.menu-category-pill {
+    background-color: #fff;
+    border: 1px solid #e5ded5;
+    border-radius: 20px;
+    color: #65382e;
+    cursor: pointer;
+    padding: 7px 14px;
+}
+
+    .menu-category-pill:hover,
+    .menu-category-pill.active {
+        background-color: #65382e;
+        border-color: #65382e;
+        color: #fffaf5;
+    }
+
+    .menu-category-pill:focus {
+        outline: 2px solid #c98965;
+        outline-offset: 2px;
+    }
+
+.menu-item-card {
+    background-color: #fff;
+    border: 1px solid #e5ded5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(50, 35, 25, 0.07);
+    height: 100%;
+    overflow: hidden;
+}
+
+.menu-item-visual {
+    align-items: flex-end;
+    color: #fff;
+    display: flex;
+    height: 130px;
+    padding: 14px;
+}
+
+    .menu-item-visual span {
+        background-color: rgba(60, 35, 25, 0.6);
+        border-radius: 14px;
+        padding: 5px 10px;
+    }
+
+.visual-soup {
+    background: linear-gradient(135deg, #c78245, #e7c28c);
+}
+
+.visual-manti {
+    background: linear-gradient(135deg, #8b4c38, #d8a374);
+}
+
+.visual-grill {
+    background: linear-gradient(135deg, #66734d, #b8a36c);
+}
+
+.visual-pasta {
+    background: linear-gradient(135deg, #ad6740, #e2b875);
+}
+
+.visual-dessert {
+    background: linear-gradient(135deg, #78534d, #c79b86);
+}
+
+.visual-drink {
+    background: linear-gradient(135deg, #69836c, #c4cb91);
+}
+
+.menu-item-body {
+    padding: 18px;
+}
+
+    .menu-item-body h2 {
+        color: #503128;
+        font-size: 20px;
+    }
+
+    .menu-item-body p {
+        color: #716960;
+        min-height: 42px;
+    }
+
+.menu-item-footer {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+    .menu-item-footer strong {
+        color: #8b3f32;
+        font-size: 18px;
+    }

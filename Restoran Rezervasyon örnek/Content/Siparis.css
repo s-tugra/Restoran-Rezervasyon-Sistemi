@@ -1,0 +1,107 @@
+﻿.siparis-page {
+    max-width: 1120px;
+    margin: 32px auto 48px;
+    padding: 0 16px;
+}
+
+    .siparis-page h1 {
+        color: #503128;
+    }
+
+    .siparis-page .card {
+        border: 1px solid #e5ded5;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(50, 35, 25, 0.07);
+        overflow: hidden;
+    }
+
+    .siparis-page .card-header {
+        align-items: center;
+        background-color: #fff8f1;
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 20px;
+    }
+
+    .siparis-page .card-body {
+        padding: 20px;
+    }
+
+.cart-item {
+    align-items: center;
+    border-bottom: 1px solid #eee5dc;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+}
+
+    .cart-item h2,
+    .order-summary h2 {
+        color: #503128;
+        font-size: 19px;
+        margin: 8px 0;
+    }
+
+    .cart-item p {
+        color: #716960;
+        margin: 0;
+    }
+
+.cart-category {
+    color: #8b3f32;
+    font-size: 13px;
+}
+
+.cart-item-controls {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+}
+
+    .cart-item-controls strong,
+    .summary-total {
+        color: #65382e;
+    }
+
+    .cart-item-controls .form-control {
+        max-width: none;
+        width: 72px;
+    }
+
+.back-to-menu {
+    display: inline-block;
+    margin-top: 18px;
+}
+
+.order-summary {
+    background-color: #f3e9df;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 14px 0;
+}
+
+.summary-total {
+    font-size: 18px;
+}
+
+.payment-note {
+    color: #716960;
+    font-size: 13px;
+    margin: 18px 0;
+}
+
+@media (max-width: 767px) {
+    .cart-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cart-item-controls {
+        justify-content: space-between;
+        width: 100%;
+    }
+}

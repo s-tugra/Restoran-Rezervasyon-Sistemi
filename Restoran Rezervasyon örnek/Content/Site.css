@@ -1,0 +1,323 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    background-color:aqua
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+/* Ana sayfa */
+body {
+    background-color: #f7f4ee;
+    color: #333333;
+}
+
+.jumbotron {
+    background-color: #efe4d6;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+    .jumbotron h1,
+    .panel h3,
+    .well h2 {
+        color: #65382e;
+    }
+
+    .jumbotron p {
+        color: #514b45;
+    }
+
+.btn-primary {
+    background-color: #8b3f32;
+    border-color: #8b3f32;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: #713126;
+        border-color: #713126;
+    }
+
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #e5ded5;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.panel-body {
+    padding: 20px;
+}
+
+.well {
+    background-color: #ffffff;
+    border-color: #e5ded5;
+    border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+    .jumbotron {
+        padding: 25px 20px;
+    }
+
+        .jumbotron h1 {
+            font-size: 30px;
+        }
+}
+.navbar.navbar-dark.bg-dark {
+    background-color: #65382e !important;
+}
+
+.navbar.navbar-dark .navbar-brand,
+.navbar.navbar-dark .navbar-nav .nav-link {
+    color: #fffaf5 !important;
+}
+
+    .navbar.navbar-dark .navbar-nav .nav-link:hover,
+    .navbar.navbar-dark .navbar-nav .nav-link:focus {
+        background-color: #8b3f32 !important;
+        color: #ffffff !important;
+    }
+.home-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 16px 36px;
+}
+
+.home-hero {
+    background-color: #efe4d6;
+    border-radius: 12px;
+    margin: 20px 0 42px;
+    padding: 34px;
+}
+
+    .home-hero .row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+.home-hero-copy {
+    padding: 20px;
+}
+
+.home-eyebrow {
+    color: #8b3f32;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.home-hero h1 {
+    color: #503128;
+    font-size: 42px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    max-width: 560px;
+}
+
+.home-lead {
+    color: #514b45;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 560px;
+}
+
+.home-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.home-menu-link {
+    color: #65382e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .home-menu-link:hover {
+        color: #8b3f32;
+        text-decoration: underline;
+    }
+
+.featured-dish {
+    background-color: #ffffff;
+    border: 1px solid #e5ded5;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(50, 35, 25, 0.08);
+    padding: 14px;
+}
+
+.featured-dish-art {
+    align-items: flex-start;
+    background: linear-gradient(135deg, #713b30, #b66b43);
+    border-radius: 8px;
+    display: flex;
+    height: 190px;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 16px;
+    position: relative;
+}
+
+    .featured-dish-art > span {
+        color: #fffaf5;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+    }
+
+.featured-plate {
+    background: radial-gradient( circle, #d99a49 0 28%, #f7f1e7 29% 61%, #d8c9b5 62% 66%, #fffaf5 67% 100% );
+    border-radius: 50%;
+    box-shadow: 0 8px 18px rgba(45, 25, 15, 0.2);
+    height: 150px;
+    position: absolute;
+    right: 22px;
+    top: 24px;
+    width: 150px;
+}
+
+.featured-dish-info {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 4px 4px;
+}
+
+    .featured-dish-info h3 {
+        color: #503128;
+        font-size: 20px;
+        margin: 0 0 5px;
+    }
+
+    .featured-dish-info p {
+        color: #716960;
+        margin: 0;
+    }
+
+    .featured-dish-info strong,
+    .menu-price {
+        color: #8b3f32;
+        font-size: 18px;
+    }
+
+.menu-preview {
+    margin-bottom: 38px;
+}
+
+.menu-heading {
+    margin-bottom: 20px;
+}
+
+    .menu-heading h2 {
+        color: #503128;
+        font-size: 30px;
+        margin: 0 0 8px;
+    }
+
+    .menu-heading > p:last-child {
+        color: #716960;
+    }
+
+.menu-card {
+    background-color: #ffffff;
+    border: 1px solid #e5ded5;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(50, 35, 25, 0.06);
+    margin-bottom: 18px;
+    min-height: 190px;
+    padding: 22px;
+}
+
+.menu-category {
+    background-color: #f3e9df;
+    border-radius: 12px;
+    color: #713b30;
+    display: inline-block;
+    font-size: 12px;
+    margin-bottom: 14px;
+    padding: 5px 10px;
+}
+
+.menu-card h3 {
+    color: #503128;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.menu-card p {
+    color: #716960;
+    min-height: 44px;
+}
+
+.menu-price {
+    display: block;
+    margin-top: 12px;
+}
+
+.reservation-callout {
+    align-items: center;
+    background-color: #65382e;
+    border-radius: 10px;
+    color: #fffaf5;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 26px 30px;
+}
+
+    .reservation-callout .home-eyebrow {
+        color: #f0c9a7;
+    }
+
+    .reservation-callout h2 {
+        color: #ffffff;
+        font-size: 25px;
+        margin: 0 0 8px;
+    }
+
+    .reservation-callout p:not(.home-eyebrow) {
+        color: #f5e9e1;
+        margin: 0;
+    }
+
+@media (max-width: 767px) {
+    .home-hero {
+        padding: 18px;
+    }
+
+    .home-hero-copy {
+        padding: 10px 4px 22px;
+    }
+
+    .home-hero h1 {
+        font-size: 32px;
+    }
+
+    .reservation-callout {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 22px;
+    }
+}

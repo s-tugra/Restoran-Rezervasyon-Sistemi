@@ -1,0 +1,125 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Sipariş Yönetimi";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <p class="text-uppercase text-muted mb-1">Yönetim Paneli</p>
+        <h1>Sipariş Yönetimi</h1>
+        <p class="text-muted">Restoran siparişlerinin durumunu ve hesap tutarlarını görüntüle.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Bekleyen</p>
+                    <h3>4 sipariş</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Hazırlanıyor</p>
+                    <h3>2 sipariş</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Tamamlandı</p>
+                    <h3>8 sipariş</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h4 mb-3">Siparişler</h2>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sipariş No</th>
+                            <th>Müşteri</th>
+                            <th>Tarih</th>
+                            <th>Sipariş Özeti</th>
+                            <th>Toplam</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1001</td>
+                            <td>Ayşe Yılmaz</td>
+                            <td>30.11.2026 18:30</td>
+                            <td>2 ürün</td>
+                            <td>₺580</td>
+                            <td>
+                                <select class="form-select form-select-sm">
+                                    <option selected>Bekliyor</option>
+                                    <option>Hazırlanıyor</option>
+                                    <option>Tamamlandı</option>
+                                    <option>İptal edildi</option>
+                                </select>
+
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2">
+                                    Durumu güncelle
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#1002</td>
+                            <td>Mehmet Demir</td>
+                            <td>30.11.2026 19:00</td>
+                            <td>3 ürün</td>
+                            <td>₺740</td>
+                            <td>
+                                <select class="form-select form-select-sm">
+                                    <option selected>Bekliyor</option>
+                                    <option>Hazırlanıyor</option>
+                                    <option>Tamamlandı</option>
+                                    <option>İptal edildi</option>
+                                </select>
+
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2">
+                                    Durumu güncelle
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#1003</td>
+                            <td>Elif Kaya</td>
+                            <td>30.11.2026 19:15</td>
+                            <td>1 ürün</td>
+                            <td>₺260</td>
+                            <td>
+                                <select class="form-select form-select-sm">
+                                    <option selected>Bekliyor</option>
+                                    <option>Hazırlanıyor</option>
+                                    <option>Tamamlandı</option>
+                                    <option>İptal edildi</option>
+                                </select>
+
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2">
+                                    Durumu güncelle
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+

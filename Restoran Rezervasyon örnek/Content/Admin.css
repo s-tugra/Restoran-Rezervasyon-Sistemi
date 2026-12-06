@@ -1,0 +1,61 @@
+﻿.admin-page {
+    max-width: 1180px;
+    margin: 32px auto 48px;
+    padding: 0 16px;
+}
+
+.admin-welcome {
+    background-color: #efe4d6;
+    border-radius: 12px;
+    margin-bottom: 26px;
+    padding: 26px;
+}
+
+    .admin-welcome h1 {
+        color: #503128;
+        margin: 0 0 8px;
+    }
+
+    .admin-welcome p:last-child {
+        color: #716960;
+        margin: 0;
+    }
+
+.admin-stat-card,
+.admin-module-card {
+    background-color: #fff;
+    border: 1px solid #e5ded5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(50, 35, 25, 0.06);
+    height: 100%;
+    padding: 20px;
+}
+
+    .admin-stat-card span {
+        color: #716960;
+        display: block;
+        font-size: 14px;
+    }
+
+    .admin-stat-card strong {
+        color: #65382e;
+        display: block;
+        font-size: 28px;
+        margin-top: 10px;
+    }
+
+.admin-section-title {
+    color: #503128;
+    font-size: 23px;
+    margin: 8px 0 18px;
+}
+
+.admin-module-card h3 {
+    color: #503128;
+    font-size: 18px;
+}
+
+.admin-module-card p {
+    color: #716960;
+    margin: 0;
+}

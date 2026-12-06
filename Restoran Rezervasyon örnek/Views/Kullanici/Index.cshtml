@@ -1,0 +1,79 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Kullanıcı Paneli";
+}
+
+@section styles {
+    <link href="@Url.Content("~/Content/Kullanici.css")" rel="stylesheet" />
+}
+
+<div class="kullanici-panel">
+    <section class="customer-welcome">
+        <p class="home-eyebrow">HESABIM</p>
+        <h1>Hoş geldin!</h1>
+        <p>Rezervasyonlarını ve siparişlerini buradan takip edebilirsin.</p>
+        <a href="@Url.Action("Index", "Menu")" class="btn btn-primary">
+            Menüyü incele
+        </a>
+    </section><br />
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card customer-action-card">
+                <div class="card-body">
+                    <span class="customer-card-label">MASA REZERVASYONU</span>
+                    <h2>Yeni bir planın mı var?</h2>
+                    <p>Tarih ve kişi sayısını seçerek masanı ayırt.</p>
+                    <a href="@Url.Action("Create", "Rezervasyon")"
+                       class="btn btn-primary">
+                        Rezervasyon oluştur
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card customer-action-card">
+                <div class="card-body">
+                    <span class="customer-card-label">MENÜ</span>
+                    <h2>Menüden lezzetleri keşfet</h2>
+                    <p>Yiyecek ve içecek seçeneklerine göz at.</p>
+                    <a href="@Url.Action("Index", "Menu")"
+                       class="btn btn-primary">
+                        Menüye git
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card customer-status-card">
+                <div class="card-body">
+                    <h2>Yaklaşan rezervasyon</h2>
+                    <p>Henüz aktif bir rezervasyon görünmüyor.</p>
+                    <a href="@Url.Action("Create", "Rezervasyon")"
+                       class="btn btn-primary">
+                        Rezervasyon oluştur
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card customer-status-card">
+                <div class="card-body">
+                    <h2>Siparişlerim</h2>
+                    <p>Sipariş durumunu ve hesap özetini görüntüle.</p>
+                    <a href="@Url.Action("Index", "Siparis")"
+                       class="btn btn-primary">
+                        Sipariş özetine git
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,63 @@
+﻿.masa-page {
+    max-width: 1180px;
+    margin: 32px auto 48px;
+    padding: 0 16px;
+}
+
+.masa-page-heading {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+    .masa-page-heading h1 {
+        color: #503128;
+        margin-bottom: 6px;
+    }
+
+.masa-list-card {
+    border: 1px solid #e5ded5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(50, 35, 25, 0.06);
+}
+
+.masa-page .form-control {
+    max-width: none;
+    width: 100%;
+}
+
+.masa-page th {
+    color: #503128;
+    white-space: nowrap;
+}
+
+.table-status {
+    border-radius: 14px;
+    display: inline-block;
+    font-size: 13px;
+    padding: 5px 10px;
+}
+
+.status-empty {
+    background-color: #e4f2e8;
+    color: #28623a;
+}
+
+.status-reserved {
+    background-color: #fff0d8;
+    color: #80571c;
+}
+
+.status-occupied {
+    background-color: #f7e1df;
+    color: #8b3f32;
+}
+
+@media (max-width: 767px) {
+    .masa-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+}
