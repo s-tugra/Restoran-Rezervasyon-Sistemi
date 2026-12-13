@@ -14,10 +14,15 @@
                 </p>
 
                 <div class="home-actions">
-                    @Html.ActionLink("Masa ayırt", "Login", "Account", null,
-                   new { @class = "btn btn-primary" })
-                    @Html.ActionLink("Menüye göz at", "Index", "Menu", null,
-         new { @class = "home-menu-link" })
+                    @if (Session["KullaniciId"] != null)
+                    {
+                        @Html.ActionLink("Masa ayırt", "Create", "Rezervasyon", null, new { @class = "btn btn-primary" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Masa ayırt", "Login", "Account", null, new { @class = "btn btn-primary" })
+                    }
+                    @Html.ActionLink("Menüye göz at", "Index", "Menu", null, new { @class = "home-menu-link" })
                 </div>
             </div>
 
@@ -82,7 +87,13 @@
             <h2>Sevdiklerinle aynı masada buluş.</h2>
             <p>Tarih ve kişi sayısını seçerek rezervasyon oluştur.</p>
         </div>
-        @Html.ActionLink("Rezervasyon oluştur", "Login", "Account", null,
-         new { @class = "btn btn-primary" })
+        @if (Session["KullaniciId"] != null)
+        {
+            @Html.ActionLink("Rezervasyon oluştur", "Create", "Rezervasyon", null, new { @class = "btn btn-primary" })
+        }
+        else
+        {
+            @Html.ActionLink("Rezervasyon oluştur", "Login", "Account", null, new { @class = "btn btn-primary" })
+        }
     </section>
 </div>

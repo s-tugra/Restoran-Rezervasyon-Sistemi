@@ -3,6 +3,8 @@
 }
 @{
     ViewBag.Title = "Kullanıcı Paneli";
+    var yaklasan = ViewBag.YaklasanRezervasyon as Restoran_Rezervasyon_örnek.Models.Rezervasyon;
+    var sonSiparis = ViewBag.SonSiparis as Restoran_Rezervasyon_örnek.Models.Siparis;
 }
 
 @section styles {
@@ -12,7 +14,7 @@
 <div class="kullanici-panel">
     <section class="customer-welcome">
         <p class="home-eyebrow">HESABIM</p>
-        <h1>Hoş geldin!</h1>
+        <h1>Hoş geldin, @ViewBag.AdSoyad!</h1>
         <p>Rezervasyonlarını ve siparişlerini buradan takip edebilirsin.</p>
         <a href="@Url.Action("Index", "Menu")" class="btn btn-primary">
             Menüyü incele
@@ -52,7 +54,17 @@
             <div class="card customer-status-card">
                 <div class="card-body">
                     <h2>Yaklaşan rezervasyon</h2>
-                    <p>Henüz aktif bir rezervasyon görünmüyor.</p>
+                    @if (yaklasan != null)
+                    {
+                        <p>
+                            <strong>@yaklasan.Tarih.ToString("dd.MM.yyyy")</strong> - Saat: <strong>@yaklasan.Saat</strong>
+                            (@yaklasan.KisiSayisi kişi) · Durum: <strong>@yaklasan.Durum</strong>
+                        </p>
+                    }
+                    else
+                    {
+                        <p>Henüz aktif bir rezervasyon görünmüyor.</p>
+                    }
                     <a href="@Url.Action("Create", "Rezervasyon")"
                        class="btn btn-primary">
                         Rezervasyon oluştur
@@ -65,7 +77,17 @@
             <div class="card customer-status-card">
                 <div class="card-body">
                     <h2>Siparişlerim</h2>
-                    <p>Sipariş durumunu ve hesap özetini görüntüle.</p>
+                    @if (sonSiparis != null)
+                    {
+                        <p>
+                            Toplam <strong>@ViewBag.SiparisSayisi</strong> siparişin var.
+                            Son sipariş: <strong>₺@sonSiparis.ToplamTutar</strong> (@sonSiparis.Durum)
+                        </p>
+                    }
+                    else
+                    {
+                        <p>Sipariş durumunu ve hesap özetini görüntüle.</p>
+                    }
                     <a href="@Url.Action("Index", "Siparis")"
                        class="btn btn-primary">
                         Sipariş özetine git
@@ -75,5 +97,3 @@
         </div>
     </div>
 </div>
-
-
