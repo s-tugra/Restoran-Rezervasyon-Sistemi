@@ -20,28 +20,28 @@
         <div class="col-md-6 col-lg-3 mb-4">
             <div class="admin-stat-card">
                 <span>Toplam masa</span>
-                <strong>12</strong>
+                <strong>@ViewBag.ToplamMasa</strong>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-3 mb-4">
             <div class="admin-stat-card">
                 <span>Bugünkü rezervasyon</span>
-                <strong>8</strong>
+                <strong>@ViewBag.BugunkuRezervasyon</strong>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-3 mb-4">
             <div class="admin-stat-card">
                 <span>Bekleyen sipariş</span>
-                <strong>3</strong>
+                <strong>@ViewBag.BekleyenSiparis</strong>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-3 mb-4">
             <div class="admin-stat-card">
                 <span>Bugünkü hesap</span>
-                <strong>₺4.850</strong>
+                <strong>₺@ViewBag.BugunkuHesap.ToString("N0")</strong>
             </div>
         </div>
     </div>

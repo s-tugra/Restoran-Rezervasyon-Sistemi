@@ -1,32 +1,77 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Linq;
 using System.Web.Mvc;
+using Restoran_Rezervasyon_örnek.Models;
 
-namespace Restoran_Rezervasyon_örnek.Controllers
-{
-    public class AccountController : Controller
-    {
-        // GET: Account
-        public ActionResult Login()
-        {
+namespace Restoran_Rezervasyon_örnek.Controllers {
+    public class AccountController : Controller {
+        private AppDbContext db = new AppDbContext();
+        [HttpGet]
+        public ActionResult Login() { 
+        
             return View();
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Login(string KullaniciAdi, string Sifre)
-        {
-            if (KullaniciAdi == "admin@sofra.com" && Sifre == "Sofra123!")
-            {
-                Session["KullaniciAdi"] = "Sofra Admin";
-                Session["Rol"] = "Admin";
+        public ActionResult Login(string KullaniciAdi, string Sifre) { 
+        
+            if (string.IsNullOrWhiteSpace(KullaniciAdi) || string.IsNullOrWhiteSpace(Sifre)) { 
+            
+                ModelState.AddModelError("", "Kullanıcı adı ve şifre boş bırakılamaz.");
+                return View();
+            }
+            var kullanici = db.Kullanicilar.FirstOrDefault( x => x.KullaniciAdi == KullaniciAdi && x.Sifre == Sifre);
 
-                return RedirectToAction("Index", "Admin");
+            if (kullanici != null) { 
+            
+                Session["KullaniciId"] = kullanici.Id;
+                Session["AdSoyad"] = kullanici.AdSoyad;
+                Session["KullaniciAdi"] = kullanici.KullaniciAdi;
+                Session["Rol"] = kullanici.Rol;
+
+                if (kullanici.Rol == "Admin")
+                {
+                    return RedirectToAction("Index", "Admin");
+                }
+                else
+                {
+                    return RedirectToAction("Index", "Kullanici");
+                }
             }
 
             ModelState.AddModelError("", "E-posta veya şifre hatalı.");
             return View();
         }
+        [HttpGet]
+        public ActionResult Logout(){
+            Session.Clear();
+            Session.Abandon();
+            return RedirectToAction("Index", "Home");
+        }
+
+        protected override void Dispose(bool disposing){
+            if (disposing)
+            {
+                db.Dispose();
+            }
+            base.Dispose(disposing);
+        }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
