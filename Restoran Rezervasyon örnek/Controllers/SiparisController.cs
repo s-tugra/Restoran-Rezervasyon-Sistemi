@@ -1,6 +1,8 @@
 ﻿using System;
+
 using System.Collections.Generic;
 using System.Data.Entity;
+
 using System.Linq;
 using System.Web.Mvc;
 using Restoran_Rezervasyon_örnek.Models;
@@ -10,6 +12,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
     public class SiparisController : Controller
     {
         private AppDbContext db = new AppDbContext();
+
 
         private bool AdminMi()
         {
@@ -118,6 +121,24 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             }
 
             return RedirectToAction("Index");
+
+        public ActionResult Index()
+        {
+            if (Session["KullaniciId"] == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            int kullaniciId = Convert.ToInt32(Session["KullaniciId"]);
+            ViewBag.Menuler = db.Menuler.ToList();
+
+            var siparisler = db.Siparisler
+                .Where(x => x.KullaniciId == kullaniciId)
+                .OrderByDescending(x => x.SiparisTarihi)
+                .ToList();
+
+            return View(siparisler);
+
         }
 
         [HttpPost]
@@ -183,10 +204,15 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         [HttpGet]
         public ActionResult Yonetim()
         {
+
             if (!AdminMi())
+
+            if (Session["KullaniciId"] == null)
+
             {
                 return RedirectToAction("Login", "Account");
             }
+
 
             var siparisler = db.Siparisler
                 .Include(x => x.Kullanici)
@@ -232,3 +258,35 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
     }
 }
+
+            var tumSiparisler = db.Siparisler
+                .OrderByDescending(x => x.SiparisTarihi)
+                .ToList();
+
+            return View(tumSiparisler);
+        }
+        [HttpPost]
+        public ActionResult Create(Siparis siparis)
+        {
+            if (Session["KullaniciId"] == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            if (ModelState.IsValid)
+            {
+                siparis.KullaniciId = Convert.ToInt32(Session["KullaniciId"]);
+                siparis.SiparisTarihi = DateTime.Now;
+
+                if (string.IsNullOrEmpty(siparis.Durum))
+                {
+                    siparis.Durum = "Hazırlanıyor";
+                }
+
+                db.Siparisler.Add(siparis);
+                db.SaveChanges();
+            }
+            return RedirectToAction("Index");
+        }
+        [HttpPost]
+        public ActionResult DurumGuncelle(
+

@@ -1,4 +1,10 @@
+
 ﻿using System.Linq;
+
+using System;
+using System.Data.Entity;
+using System.Linq;
+
 using System.Web.Mvc;
 using Restoran_Rezervasyon_örnek.Models;
 
@@ -7,6 +13,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
     public class MenuController : Controller
     {
         private AppDbContext db = new AppDbContext();
+
 
         private bool AdminMi()
         {
@@ -29,9 +36,21 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult Yonetim(string arama, string kategori)
         {
             if (!AdminMi())
+
+        public ActionResult Index()
+        {
+            var menuListesi = db.Menuler.ToList();
+            return View(menuListesi);
+        }
+
+        public ActionResult Yonetim()
+        {
+            if (Session["KullaniciId"] == null)
+
             {
                 return RedirectToAction("Login", "Account");
             }
+
 
             var sorgu = db.Menuler.AsQueryable();
 
@@ -57,6 +76,14 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult Create()
         {
             if (!AdminMi())
+             var menuListesi = db.Menuler.ToList();
+            return View(menuListesi);
+        }
+
+        public ActionResult Create()
+        {
+            if (Session["KullaniciId"] == null)
+
             {
                 return RedirectToAction("Login", "Account");
             }
@@ -65,13 +92,37 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpPost]
+
         [ValidateAntiForgeryToken]
         public ActionResult Create(Menu menu)
         {
             if (!AdminMi())
+
+        public ActionResult Create(Menu menu)
+        {
+            if (Session["KullaniciId"] == null)
             {
                 return RedirectToAction("Login", "Account");
             }
+
+            if (ModelState.IsValid)
+            {
+                db.Menuler.Add(menu);
+                db.SaveChanges();
+                return RedirectToAction("Yonetim");
+            }
+
+            return View(menu);
+        }
+
+        public ActionResult Edit(int id = 1)
+        {
+            if (Session["KullaniciId"] == null)
+
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
 
             if (ModelState.IsValid)
             {
@@ -87,9 +138,42 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult Edit(int? id)
         {
             if (!AdminMi())
+
+            var urun = db.Menuler.Find(id);
+            if (urun == null)
+            {
+                return HttpNotFound();
+            }
+
+            return View(urun);
+        }
+
+        [HttpPost]
+        public ActionResult Edit(Menu menu)
+        {
+            if (Session["KullaniciId"] == null)
             {
                 return RedirectToAction("Login", "Account");
             }
+
+            if (ModelState.IsValid)
+            {
+                db.Entry(menu).State = EntityState.Modified;
+                db.SaveChanges();
+                return RedirectToAction("Yonetim");
+            }
+
+            return View(menu);
+        }
+
+        public ActionResult Delete(int id = 1)
+        {
+            if (Session["KullaniciId"] == null)
+
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
 
             if (id == null)
             {
@@ -148,20 +232,31 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                 return RedirectToAction("Yonetim");
             }
 
+
             var urun = db.Menuler.Find(id);
             if (urun == null)
             {
                 return HttpNotFound();
             }
 
+
+
+            ViewBag.UrunId = id;
+
             return View(urun);
         }
 
         [HttpPost, ActionName("Delete")]
+
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
             if (!AdminMi())
+
+        public ActionResult DeleteConfirmed(int id)
+        {
+            if (Session["KullaniciId"] == null)
+
             {
                 return RedirectToAction("Login", "Account");
             }
@@ -169,6 +264,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             var urun = db.Menuler.Find(id);
             if (urun != null)
             {
+
                 bool siparisteVarMi = db.SiparisDetaylari.Any(x => x.MenuId == id);
                 if (siparisteVarMi)
                 {
@@ -180,6 +276,9 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                     db.Menuler.Remove(urun);
                     TempData["MenuMesaj"] = "Ürün menüden silindi.";
                 }
+
+
+                db.Menuler.Remove(urun);
 
                 db.SaveChanges();
             }
