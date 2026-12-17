@@ -1,9 +1,4 @@
-
 ﻿using System.Linq;
-﻿using System;
-using System.Data.Entity;
-using System.Linq;
-
 using System.Web.Mvc;
 using Restoran_Rezervasyon_örnek.Models;
 
@@ -58,20 +53,6 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult Create()
         {
             if (!AdminMi())
-        public ActionResult Index()
-        {
-            if (Session["KullaniciId"] == null)
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
-            var masalar = db.Masalar.ToList();
-            return View(masalar);
-        }
-
-        public ActionResult Create()
-        {
-            if (Session["KullaniciId"] == null)
             {
                 return RedirectToAction("Login", "Account");
             }
@@ -84,26 +65,6 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult Create(Masa masa)
         {
             if (!AdminMi())
-        public ActionResult Create(Masa masa)
-        {
-            if (Session["KullaniciId"] == null)
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
-            if (ModelState.IsValid)
-            {
-                db.Masalar.Add(masa);
-                db.SaveChanges();
-                return RedirectToAction("Index");
-            }
-
-            return View(masa);
-        }
-
-        public ActionResult Edit(int id = 1)
-        {
-            if (Session["KullaniciId"] == null)
             {
                 return RedirectToAction("Login", "Account");
             }
@@ -136,7 +97,6 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                 return RedirectToAction("Index");
             }
 
-
             var masa = db.Masalar.Find(id);
             if (masa == null)
             {
@@ -147,20 +107,13 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpPost]
-
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Masa masa)
         {
             if (!AdminMi())
-
-        public ActionResult Edit(Masa masa)
-        {
-            if (Session["KullaniciId"] == null)
-
             {
                 return RedirectToAction("Login", "Account");
             }
-
 
             if (db.Masalar.Any(x => x.MasaNumarasi == masa.MasaNumarasi && x.Id != masa.Id))
             {
@@ -180,11 +133,6 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                 mevcutMasa.Bolum = masa.Bolum;
                 mevcutMasa.Durum = masa.Durum;
 
-
-            if (ModelState.IsValid)
-            {
-                db.Entry(masa).State = EntityState.Modified;
-
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
@@ -192,17 +140,11 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             return View(masa);
         }
 
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Delete(int id)
         {
             if (!AdminMi())
-
-        public ActionResult Delete(int id)
-        {
-            if (Session["KullaniciId"] == null)
-
             {
                 return RedirectToAction("Login", "Account");
             }
@@ -210,7 +152,6 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             var masa = db.Masalar.Find(id);
             if (masa != null)
             {
-
                 var bagliRezervasyonlar = db.Rezervasyonlar.Where(x => x.MasaId == id).ToList();
                 foreach (var r in bagliRezervasyonlar)
                 {
@@ -222,7 +163,6 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                 {
                     s.MasaId = null;
                 }
-
 
                 db.Masalar.Remove(masa);
                 db.SaveChanges();

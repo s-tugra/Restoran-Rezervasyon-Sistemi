@@ -1,9 +1,5 @@
-
 ﻿using System;
 using System.Data.Entity;
-
-using System;
-
 using System.Linq;
 using System.Web.Mvc;
 using Restoran_Rezervasyon_örnek.Models;
@@ -14,7 +10,6 @@ namespace Restoran_Rezervasyon_örnek.Controllers
     {
         private AppDbContext db = new AppDbContext();
 
-
         private bool AdminMi()
         {
             return Session["Rol"] != null && Session["Rol"].ToString() == "Admin";
@@ -24,15 +19,9 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult Index(string arama, string durum)
         {
             if (!AdminMi())
-
-        public ActionResult Index()
-        {
-            if (Session["KullaniciId"] == null)
-
             {
                 return RedirectToAction("Login", "Account");
             }
-
 
             var sorgu = db.Rezervasyonlar.Include(x => x.Masa).AsQueryable();
 
@@ -75,55 +64,26 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpGet]
-
-            int kullaniciId = Convert.ToInt32(Session["KullaniciId"]);
-            string rol = Session["Rol"] != null ? Session["Rol"].ToString() : "";
-
-            if (rol == "Admin")
-            {
-                var tumRezervasyonlar = db.Rezervasyonlar
-                    .OrderByDescending(x => x.Tarih)
-                    .ToList();
-                return View(tumRezervasyonlar);
-            }
-
-            var kullaniciRezervasyonlari = db.Rezervasyonlar
-                .Where(x => x.KullaniciId == kullaniciId)
-                .OrderByDescending(x => x.Tarih)
-                .ToList();
-
-            return View(kullaniciRezervasyonlari);
-        }
-
-
-       public ActionResult Create()
+        public ActionResult Create()
         {
             if (Session["KullaniciId"] == null)
             {
                 return RedirectToAction("Login", "Account");
             }
 
-
             ViewBag.VarsayilanAdSoyad = Session["AdSoyad"] != null ? Session["AdSoyad"].ToString() : "";
             ViewBag.Masalar = db.Masalar.Where(x => x.Durum != "Bakımda").OrderBy(x => x.MasaNumarasi).ToList();
-
-            ViewBag.Masalar = db.Masalar.ToList();
-
             return View();
         }
 
         [HttpPost]
-
         [ValidateAntiForgeryToken]
-
-
         public ActionResult Create(Rezervasyon rezervasyon)
         {
             if (Session["KullaniciId"] == null)
             {
                 return RedirectToAction("Login", "Account");
             }
-
 
             rezervasyon.KullaniciId = Convert.ToInt32(Session["KullaniciId"]);
             rezervasyon.Durum = "Bekliyor";
@@ -194,36 +154,11 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult DurumGuncelle(int id, string durum, int? masaId)
         {
             if (!AdminMi())
-
-            if (ModelState.IsValid)
-            {
-                rezervasyon.KullaniciId = Convert.ToInt32(Session["KullaniciId"]);
-
-                if (string.IsNullOrEmpty(rezervasyon.Durum))
-                {
-                    rezervasyon.Durum = "Onay Bekliyor";
-                }
-
-                db.Rezervasyonlar.Add(rezervasyon);
-                db.SaveChanges();
-
-                return RedirectToAction("Index");
-            }
-
-            ViewBag.Masalar = db.Masalar.ToList();
-            return View(rezervasyon);
-        }
-
-        public ActionResult Iptal(int id)
-        {
-            if (Session["KullaniciId"] == null)
-
             {
                 return RedirectToAction("Login", "Account");
             }
 
             var rezervasyon = db.Rezervasyonlar.Find(id);
-
             if (rezervasyon != null)
             {
                 rezervasyon.Durum = durum;
@@ -247,53 +182,26 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
                 db.SaveChanges();
                 TempData["RezervasyonMesaj"] = "Rezervasyon güncellendi.";
-
-            if (rezervasyon == null)
-            {
-                return HttpNotFound();
-            }
-
-            int kullaniciId = Convert.ToInt32(Session["KullaniciId"]);
-            string rol = Session["Rol"] != null ? Session["Rol"].ToString() : "";
-
-            if (rezervasyon.KullaniciId == kullaniciId || rol == "Admin")
-            {
-                rezervasyon.Durum = "İptal edildi";
-                db.SaveChanges();
-
             }
 
             return RedirectToAction("Index");
         }
 
         [HttpPost]
-
         [ValidateAntiForgeryToken]
         public ActionResult Delete(int id)
         {
             if (!AdminMi())
-
-        public ActionResult DurumGuncelle(int id, string durum)
-        {
-            if (Session["KullaniciId"] == null)
-
             {
                 return RedirectToAction("Login", "Account");
             }
 
             var rezervasyon = db.Rezervasyonlar.Find(id);
-
             if (rezervasyon != null)
             {
                 db.Rezervasyonlar.Remove(rezervasyon);
                 db.SaveChanges();
                 TempData["RezervasyonMesaj"] = "Rezervasyon silindi.";
-
-            if (rezervasyon != null && !string.IsNullOrEmpty(durum))
-            {
-                rezervasyon.Durum = durum;
-                db.SaveChanges();
-
             }
 
             return RedirectToAction("Index");
