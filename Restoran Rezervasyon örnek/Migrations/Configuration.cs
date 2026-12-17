@@ -39,12 +39,12 @@
             // 3. Menü Ürünleri
             context.Menuler.AddOrUpdate(
                 u => u.UrunAdi,
-                new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Çorbalar", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Aktif" },
-                new Menu { UrunAdi = "Adana Kebap", Fiyat = 320m, Kategori = "Ana Yemekler", Aciklama = "Zırh kıyması, közlenmiş biber, domates ve sumaklı soğan ile", Durum = "Aktif" },
-                new Menu { UrunAdi = "Izgara Tavuk Şiş", Fiyat = 260m, Kategori = "Ana Yemekler", Aciklama = "Özel marine edilmiş tavuk şiş, pilav ve mevsim salata ile", Durum = "Aktif" },
-                new Menu { UrunAdi = "Künefe", Fiyat = 180m, Kategori = "Tatlılar", Aciklama = "Hatay peynirli, Antep fıstıklı sıcak künefe", Durum = "Aktif" },
-                new Menu { UrunAdi = "Yayık Ayran", Fiyat = 45m, Kategori = "İçecekler", Aciklama = "Bol köpüklü ev yapımı yayık ayran", Durum = "Aktif" },
-                new Menu { UrunAdi = "Şalgam Suyu", Fiyat = 40m, Kategori = "İçecekler", Aciklama = "Acılı veya acısız Adana şalgamı", Durum = "Aktif" }
+                new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Çorbalar", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "Adana Kebap", Fiyat = 320m, Kategori = "Ana Yemekler", Aciklama = "Zırh kıyması, közlenmiş biber, domates ve sumaklı soğan ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Izgara Tavuk Şiş", Fiyat = 260m, Kategori = "Ana Yemekler", Aciklama = "Özel marine edilmiş tavuk şiş, pilav ve mevsim salata ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Künefe", Fiyat = 180m, Kategori = "Tatlılar", Aciklama = "Hatay peynirli, Antep fıstıklı sıcak künefe", Durum = "Yayında" },
+                new Menu { UrunAdi = "Yayık Ayran", Fiyat = 45m, Kategori = "İçecekler", Aciklama = "Bol köpüklü ev yapımı yayık ayran", Durum = "Yayında" },
+                new Menu { UrunAdi = "Şalgam Suyu", Fiyat = 40m, Kategori = "İçecekler", Aciklama = "Acılı veya acısız Adana şalgamı", Durum = "Yayında" }
             );
 
             // İlişkili tablolar için önce üstteki kayıtların ID'lerini oluştur
