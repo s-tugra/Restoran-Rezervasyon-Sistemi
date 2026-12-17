@@ -1,7 +1,6 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model Restoran_Rezervasyon_örnek.Models.Menu
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Yeni Menü Ürünü";
 }
 
@@ -16,51 +15,57 @@
 
     <div class="card menu-form-card">
         <div class="card-body">
-            <div class="form-row">
-                <div class="form-group col-md-8">
-                    <label for="urunAdi">Ürün adı *</label>
-                    <input id="urunAdi" name="UrunAdi" type="text"
-                           class="form-control" placeholder="Örn. Ev yapımı mantı" required />
+            @using (Html.BeginForm("Create", "Menu", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+                <div class="row">
+                    <div class="form-group col-md-8 mb-3">
+                        <label for="urunAdi">Ürün adı *</label>
+                        <input id="urunAdi" name="UrunAdi" type="text"
+                               value="@(Model != null ? Model.UrunAdi : "")"
+                               class="form-control" placeholder="Örn. Ev yapımı mantı" required />
+                    </div>
+
+                    <div class="form-group col-md-4 mb-3">
+                        <label for="fiyat">Fiyat *</label>
+                        <input id="fiyat" name="Fiyat" type="number"
+                               value="@(Model != null ? Model.Fiyat.ToString("0.##") : "")"
+                               class="form-control" min="0" step="1"
+                               placeholder="260" required />
+                    </div>
                 </div>
 
-                <div class="form-group col-md-4">
-                    <label for="fiyat">Fiyat *</label>
-                    <input id="fiyat" name="Fiyat" type="number"
-                           class="form-control" min="0" step="1"
-                           placeholder="260" required />
+                <div class="form-group mb-3">
+                    <label for="kategori">Kategori *</label>
+                    <select id="kategori" name="Kategori" class="form-control" required>
+                        <option value="">Kategori seç</option>
+                        <option value="Başlangıç" @(Model != null && Model.Kategori == "Başlangıç" ? "selected" : "")>Başlangıç</option>
+                        <option value="Ana yemek" @(Model != null && Model.Kategori == "Ana yemek" ? "selected" : "")>Ana yemek</option>
+                        <option value="Tatlı" @(Model != null && Model.Kategori == "Tatlı" ? "selected" : "")>Tatlı</option>
+                        <option value="İçecek" @(Model != null && Model.Kategori == "İçecek" ? "selected" : "")>İçecek</option>
+                    </select>
                 </div>
-            </div>
 
-            <div class="form-group">
-                <label for="kategori">Kategori *</label>
-                <select id="kategori" name="Kategori" class="form-control" required>
-                    <option value="">Kategori seç</option>
-                    <option>Başlangıç</option>
-                    <option>Ana yemek</option>
-                    <option>Tatlı</option>
-                    <option>İçecek</option>
-                </select>
-            </div>
+                <div class="form-group mb-3">
+                    <label for="aciklama">Açıklama</label>
+                    <textarea id="aciklama" name="Aciklama" class="form-control"
+                              rows="4" placeholder="Ürünü kısaca tanıt">@(Model != null ? Model.Aciklama : "")</textarea>
+                </div>
 
-            <div class="form-group">
-                <label for="aciklama">Açıklama</label>
-                <textarea id="aciklama" name="Aciklama" class="form-control"
-                          rows="4" placeholder="Ürünü kısaca tanıt"></textarea>
-            </div>
+                <div class="form-group mb-4">
+                    <label for="durum">Yayın durumu</label>
+                    <select id="durum" name="Durum" class="form-control">
+                        <option value="Yayında" @(Model == null || Model.Durum == "Yayında" ? "selected" : "")>Yayında</option>
+                        <option value="Yayında değil" @(Model != null && Model.Durum == "Yayında değil" ? "selected" : "")>Yayında değil</option>
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label for="durum">Yayın durumu</label>
-                <select id="durum" name="Durum" class="form-control">
-                    <option>Yayında</option>
-                    <option>Yayında değil</option>
-                </select>
-            </div>
-
-            <button type="button" class="btn btn-primary">Ürünü kaydet</button>
-            <a href="@Url.Action("Yonetim", "Menu")"
-               class="btn btn-outline-secondary ml-2">Vazgeç</a>
+                <button type="submit" class="btn btn-primary">Ürünü kaydet</button>
+                <a href="@Url.Action("Yonetim", "Menu")"
+                   class="btn btn-outline-secondary ms-2">Vazgeç</a>
+            }
         </div>
     </div>
 </div>
-
-

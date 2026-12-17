@@ -12,6 +12,10 @@
 }
 
 <div class="kullanici-panel">
+    @if (TempData["RezervasyonMesaj"] != null)
+    {
+        <div class="alert alert-success">@TempData["RezervasyonMesaj"]</div>
+    }
     <section class="customer-welcome">
         <p class="home-eyebrow">HESABIM</p>
         <h1>Hoş geldin, @ViewBag.AdSoyad!</h1>

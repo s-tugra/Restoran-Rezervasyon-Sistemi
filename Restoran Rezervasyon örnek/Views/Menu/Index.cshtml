@@ -1,7 +1,6 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model IEnumerable<Restoran_Rezervasyon_örnek.Models.Menu>
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Menü";
 }
 @section scripts {
@@ -20,6 +19,14 @@
             Mutfağımızdan çıkan sevilen lezzetleri incele.
         </p>
     </div>
+
+    @if (TempData["SepetMesaj"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SepetMesaj"]
+            <a href="@Url.Action("Index", "Siparis")" class="alert-link ms-2">Sepete git</a>
+        </div>
+    }
 
     <div class="menu-category-pills" role="group" aria-label="Menü kategorileri">
         <button type="button" class="menu-category-pill active"
@@ -45,169 +52,75 @@
     </div> <br />
 
     <div class="row">
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="baslangic">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-soup">
-                    <span>Başlangıç</span>
-                </div>
-                <div class="menu-item-body">
-                    <h2>Mercimek çorbası</h2>
-                    <p>Günün çorbası, sıcak servis edilir.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺95</strong>
-                        <button type="button" class="btn btn-primary btn-sm">
-                            Siparişe ekle
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var urun in Model)
+            {
+                string kategoriKodu = "anayemek";
+                string gorselSinifi = "visual-grill";
+                string adKucuk = (urun.UrunAdi ?? "").ToLowerInvariant();
 
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-manti">
-                    <span>Ana yemek</span>
-                </div>
-                <div class="menu-item-body">
-                    <h2>Ev yapımı mantı</h2>
-                    <p>Yoğurt ve tereyağlı sosla sunulur.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺260</strong>
-                        <button type="button" class="btn btn-primary btn-sm">
-                            Siparişe ekle
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
+                if (urun.Kategori == "Başlangıç")
+                {
+                    kategoriKodu = "baslangic";
+                    gorselSinifi = "visual-soup";
+                }
+                else if (urun.Kategori == "Ana yemek")
+                {
+                    kategoriKodu = "anayemek";
+                    if (adKucuk.Contains("mantı") || adKucuk.Contains("manti"))
+                    {
+                        gorselSinifi = "visual-manti";
+                    }
+                    else if (adKucuk.Contains("makarna"))
+                    {
+                        gorselSinifi = "visual-pasta";
+                    }
+                    else
+                    {
+                        gorselSinifi = "visual-grill";
+                    }
+                }
+                else if (urun.Kategori == "Tatlı")
+                {
+                    kategoriKodu = "tatli";
+                    gorselSinifi = "visual-dessert";
+                }
+                else if (urun.Kategori == "İçecek")
+                {
+                    kategoriKodu = "icecek";
+                    gorselSinifi = "visual-drink";
+                }
 
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-grill">
-                    <span>Ana yemek</span>
+                <div class="col-md-4 mb-4 menu-filter-item" data-category="@kategoriKodu">
+                    <article class="menu-item-card">
+                        <div class="menu-item-visual @gorselSinifi">
+                            <span>@urun.Kategori</span>
+                        </div>
+                        <div class="menu-item-body">
+                            <h2>@urun.UrunAdi</h2>
+                            <p>@urun.Aciklama</p>
+                            <div class="menu-item-footer">
+                                <strong>₺@urun.Fiyat.ToString("0.##")</strong>
+                                @using (Html.BeginForm("SepeteEkle", "Siparis", FormMethod.Post, new { style = "display:inline;" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="menuId" value="@urun.Id" />
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        Siparişe ekle
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <div class="menu-item-body">
-                    <h2>Izgara tavuk</h2>
-                    <p>Mevsim garnitürü ve pilav ile sunulur.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺320</strong>
-                        <button type="button" class="btn btn-primary btn-sm">
-                            Siparişe ekle
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-pasta">
-                    <span>Ana yemek</span>
-                </div>
-                <div class="menu-item-body">
-                    <h2>Fırın makarna</h2>
-                    <p>Fırında kaşarla kızartılarak hazırlanır.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺245</strong>
-                        <button type="button" class="btn btn-primary btn-sm">
-                            Siparişe ekle
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="tatli">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-dessert">
-                    <span>Tatlı</span>
-                </div>
-                <div class="menu-item-body">
-                    <h2>Fırın sütlaç</h2>
-                    <p>Fırından yeni çıkmış, hafif bir tatlı.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺145</strong>
-                        <button type="button" class="btn btn-primary btn-sm">
-                            Siparişe ekle
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="icecek">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-drink">
-                    <span>İçecek</span>
-                </div>
-                <div class="menu-item-body">
-                    <h2>Ev yapımı limonata</h2>
-                    <p>Taze limonlarla hazırlanır.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺75</strong>
-                        <button type="button" class="btn btn-primary btn-sm">
-                            Siparişe ekle
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="baslangic">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-soup"><span>Başlangıç</span></div>
-                <div class="menu-item-body">
-                    <h2>Paçanga böreği</h2>
-                    <p>Pastırma ve kaşarla hazırlanır.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺135</strong>
-                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="anayemek">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-grill"><span>Ana yemek</span></div>
-                <div class="menu-item-body">
-                    <h2>Izgara köfte</h2>
-                    <p>Pilav ve mevsim garnitürüyle sunulur.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺295</strong>
-                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="tatli">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-dessert"><span>Tatlı</span></div>
-                <div class="menu-item-body">
-                    <h2>Baklava</h2>
-                    <p>Fıstıklı, küçük porsiyon olarak servis edilir.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺180</strong>
-                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="col-md-4 mb-4 menu-filter-item" data-category="icecek">
-            <article class="menu-item-card">
-                <div class="menu-item-visual visual-drink"><span>İçecek</span></div>
-                <div class="menu-item-body">
-                    <h2>Ayran</h2>
-                    <p>Soğuk servis edilir.</p>
-                    <div class="menu-item-footer">
-                        <strong>₺45</strong>
-                        <button type="button" class="btn btn-primary btn-sm">Siparişe ekle</button>
-                    </div>
-                </div>
-            </article>
-        </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <p class="text-muted">Menüde henüz yayında ürün bulunmuyor.</p>
+            </div>
+        }
     </div>
 </div>
-
-
