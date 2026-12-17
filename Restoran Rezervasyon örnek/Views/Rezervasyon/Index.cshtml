@@ -1,8 +1,9 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model IEnumerable<Restoran_Rezervasyon_örnek.Models.Rezervasyon>
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Rezervasyon Yönetimi";
+    string seciliDurum = ViewBag.Durum as string;
+    var masalar = ViewBag.Masalar as List<Restoran_Rezervasyon_örnek.Models.Masa>;
 }
 
 @section styles {
@@ -18,28 +19,41 @@
         </div>
 
         @Html.ActionLink("Rezervasyon ekle", "Create", "Rezervasyon", null,
-    new { @class = "btn btn-primary" })
+            new { @class = "btn btn-primary" })
     </div>
+
+    @if (TempData["RezervasyonMesaj"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["RezervasyonMesaj"]
+        </div>
+    }
 
     <div class="card rezervasyon-list-card">
         <div class="card-body">
-            <div class="row">
-                <div class="col-md-8 mb-3">
-                    <input type="search" class="form-control"
-                           placeholder="Müşteri adı veya masa ara" />
+            @using (Html.BeginForm("Index", "Rezervasyon", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <input type="search" name="arama" value="@ViewBag.Arama" class="form-control"
+                               placeholder="Müşteri adı, telefon veya masa no ara" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <select name="durum" class="form-control" onchange="this.form.submit()">
+                            <option value="Tüm durumlar" @(string.IsNullOrEmpty(seciliDurum) || seciliDurum == "Tüm durumlar" ? "selected" : "")>Tüm durumlar</option>
+                            <option value="Bekliyor" @(seciliDurum == "Bekliyor" ? "selected" : "")>Bekliyor</option>
+                            <option value="Onaylandı" @(seciliDurum == "Onaylandı" ? "selected" : "")>Onaylandı</option>
+                            <option value="İptal edildi" @(seciliDurum == "İptal edildi" ? "selected" : "")>İptal edildi</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <button type="submit" class="btn btn-outline-secondary w-100">Filtrele</button>
+                    </div>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <select class="form-control">
-                        <option>Tüm durumlar</option>
-                        <option>Bekliyor</option>
-                        <option>Onaylandı</option>
-                        <option>İptal edildi</option>
-                    </select>
-                </div>
-            </div>
+            }
 
             <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="table table-hover align-middle">
                     <thead>
                         <tr>
                             <th>No</th>
@@ -52,35 +66,84 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>RZV-001</td>
-                            <td>Ayşe Yılmaz</td>
-                            <td>01.12.2026 / 19:00</td>
-                            <td>2</td>
-                            <td>Masa 01</td>
-                            <td><span class="reservation-status status-confirmed">Onaylandı</span></td>
-                            <td>
-                                <button type="button" class="btn btn-sm btn-outline-secondary">Düzenle</button>
-                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>RZV-002</td>
-                            <td>Mehmet Kaya</td>
-                            <td>01.12.2026 / 20:00</td>
-                            <td>4</td>
-                            <td>Masa 02</td>
-                            <td><span class="reservation-status status-pending">Bekliyor</span></td>
-                            <td>
-                                <button type="button" class="btn btn-sm btn-outline-secondary">Düzenle</button>
-                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
-                            </td>
-                        </tr>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var r in Model)
+                            {
+                                string durumSinifi = "status-pending";
+                                if (r.Durum == "Onaylandı")
+                                {
+                                    durumSinifi = "status-confirmed";
+                                }
+                                else if (r.Durum == "İptal edildi")
+                                {
+                                    durumSinifi = "status-cancelled";
+                                }
+
+                                <tr>
+                                    <td>RZV-@r.Id.ToString("D3")</td>
+                                    <td>
+                                        <div><strong>@r.AdSoyad</strong></div>
+                                        <small class="text-muted">@r.Telefon</small>
+                                        @if (!string.IsNullOrWhiteSpace(r.Not))
+                                        {
+                                            <div><small class="text-muted">Not: @r.Not</small></div>
+                                        }
+                                    </td>
+                                    <td>@r.Tarih.ToString("dd.MM.yyyy") / @r.Saat</td>
+                                    <td>@r.KisiSayisi</td>
+                                    <td>
+                                        @(r.Masa != null ? "Masa " + r.Masa.MasaNumarasi.ToString("D2") : "Atanmadı")
+                                    </td>
+                                    <td>
+                                        <span class="reservation-status @durumSinifi">@r.Durum</span>
+                                    </td>
+                                    <td>
+                                        @using (Html.BeginForm("DurumGuncelle", "Rezervasyon", FormMethod.Post, new { @class = "d-flex flex-wrap gap-1 align-items-center mb-1" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@r.Id" />
+                                            <select name="masaId" class="form-select form-select-sm" style="width:auto;">
+                                                <option value="">Masa seç</option>
+                                                @if (masalar != null)
+                                                {
+                                                    foreach (var m in masalar)
+                                                    {
+                                                        <option value="@m.Id" @(r.MasaId == m.Id ? "selected" : "")>
+                                                            Masa @m.MasaNumarasi.ToString("D2") (@m.Kapasite kişi)
+                                                        </option>
+                                                    }
+                                                }
+                                            </select>
+                                            <select name="durum" class="form-select form-select-sm" style="width:auto;">
+                                                <option value="Bekliyor" @(r.Durum == "Bekliyor" || r.Durum == "Beklemede" ? "selected" : "")>Bekliyor</option>
+                                                <option value="Onaylandı" @(r.Durum == "Onaylandı" ? "selected" : "")>Onaylandı</option>
+                                                <option value="İptal edildi" @(r.Durum == "İptal edildi" ? "selected" : "")>İptal edildi</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">Kaydet</button>
+                                        }
+
+                                        @using (Html.BeginForm("Delete", "Rezervasyon", new { id = r.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Bu rezervasyon silinsin mi?');">
+                                                Sil
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">Kayıtlı rezervasyon bulunamadı.</td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 </div>
-
-

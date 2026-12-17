@@ -148,6 +148,7 @@
     <Compile Include="Models\Masa.cs" />
     <Compile Include="Models\Menu.cs" />
     <Compile Include="Models\Rezervasyon.cs" />
+    <Compile Include="Models\SepetKalemi.cs" />
     <Compile Include="Models\Siparis.cs" />
     <Compile Include="Models\SiparisDetay.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

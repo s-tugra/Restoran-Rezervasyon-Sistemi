@@ -1,8 +1,11 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model List<Restoran_Rezervasyon_örnek.Models.SepetKalemi>
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Sipariş Özeti";
+    var masalar = ViewBag.Masalar as List<Restoran_Rezervasyon_örnek.Models.Masa>;
+    var gecmisSiparisler = ViewBag.GecmisSiparisler as List<Restoran_Rezervasyon_örnek.Models.Siparis>;
+    decimal genelToplam = Model != null ? Model.Sum(x => x.AraToplam) : 0;
+    int toplamAdet = Model != null ? Model.Sum(x => x.Adet) : 0;
 }
 
 @section styles {
@@ -14,46 +17,103 @@
     <h1>Sipariş özeti</h1>
     <p class="text-muted">Siparişini göndermeden önce ürünleri kontrol et.</p>
 
+    @if (TempData["SiparisMesaj"] != null)
+    {
+        <div class="alert alert-success">@TempData["SiparisMesaj"]</div>
+    }
+    @if (TempData["SiparisHata"] != null)
+    {
+        <div class="alert alert-danger">@TempData["SiparisHata"]</div>
+    }
+
     <div class="row">
         <div class="col-md-8 mb-4">
             <div class="card cart-card">
                 <div class="card-header">
                     <strong>Sepetindeki ürünler</strong>
-                    <span class="text-muted">2 ürün</span>
+                    <span class="text-muted">@toplamAdet ürün</span>
                 </div>
 
                 <div class="card-body">
-                    <div class="cart-item">
-                        <div>
-                            <span class="cart-category">Ana yemek</span>
-                            <h2>Fırın makarna</h2>
-                            <p>Fırında kaşarla kızartılarak hazırlanır.</p>
-                        </div>
-                        <div class="cart-item-controls">
-                            <strong>₺245</strong>
-                            <input type="number" class="form-control"
-                                   value="1" min="1" aria-label="Fırın makarna adedi" />
-                        </div>
-                    </div>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var kalem in Model)
+                        {
+                            <div class="cart-item">
+                                <div>
+                                    <span class="cart-category">@kalem.Kategori</span>
+                                    <h2>@kalem.UrunAdi</h2>
+                                    <p>@kalem.Aciklama</p>
+                                </div>
+                                <div class="cart-item-controls">
+                                    <strong>₺@kalem.BirimFiyat.ToString("0.##")</strong>
 
-                    <div class="cart-item">
-                        <div>
-                            <span class="cart-category">İçecek</span>
-                            <h2>Ev yapımı limonata</h2>
-                            <p>Taze limonlarla hazırlanır.</p>
-                        </div>
-                        <div class="cart-item-controls">
-                            <strong>₺75</strong>
-                            <input type="number" class="form-control"
-                                   value="2" min="1" aria-label="Limonata adedi" />
-                        </div>
-                    </div>
+                                    @using (Html.BeginForm("AdetGuncelle", "Siparis", FormMethod.Post, new { @class = "d-flex align-items-center gap-1" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="menuId" value="@kalem.MenuId" />
+                                        <input type="number" name="adet" class="form-control"
+                                               value="@kalem.Adet" min="1" max="100"
+                                               onchange="this.form.submit()"
+                                               aria-label="@kalem.UrunAdi adedi" />
+                                    }
+
+                                    @using (Html.BeginForm("SepettenSil", "Siparis", FormMethod.Post, new { style = "display:inline;" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="menuId" value="@kalem.MenuId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Kaldır</button>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-3">Sepetinde henüz ürün bulunmuyor.</p>
+                    }
 
                     <a href="@Url.Action("Index", "Menu")" class="back-to-menu">
                         Menüye dön
                     </a>
                 </div>
             </div>
+
+            @if (gecmisSiparisler != null && gecmisSiparisler.Any())
+            {
+                <div class="card shadow-sm mt-4">
+                    <div class="card-header bg-white">
+                        <strong>Son siparişlerin</strong>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Tarih</th>
+                                        <th>Masa</th>
+                                        <th>Toplam</th>
+                                        <th>Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var s in gecmisSiparisler)
+                                    {
+                                        <tr>
+                                            <td>#@s.Id</td>
+                                            <td>@s.SiparisTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                                            <td>@(s.Masa != null ? "Masa " + s.Masa.MasaNumarasi.ToString("D2") : "Gel-Al")</td>
+                                            <td>₺@s.ToplamTutar.ToString("0.##")</td>
+                                            <td><span class="badge bg-secondary">@s.Durum</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
         </div>
 
         <div class="col-md-4 mb-4">
@@ -61,31 +121,56 @@
                 <div class="card-body">
                     <h2>Sipariş tutarı</h2>
 
-                    <div class="summary-row">
-                        <span>Fırın makarna</span>
-                        <span>₺245</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Limonata × 2</span>
-                        <span>₺150</span>
-                    </div>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var kalem in Model)
+                        {
+                            <div class="summary-row">
+                                <span>@kalem.UrunAdi @(kalem.Adet > 1 ? "× " + kalem.Adet : "")</span>
+                                <span>₺@kalem.AraToplam.ToString("0.##")</span>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="summary-row">
+                            <span>Sepet boş</span>
+                            <span>₺0</span>
+                        </div>
+                    }
 
                     <hr />
 
                     <div class="summary-row summary-total">
                         <strong>Toplam</strong>
-                        <strong>₺395</strong>
+                        <strong>₺@genelToplam.ToString("0.##")</strong>
                     </div>
 
                     <p class="payment-note">Ödeme restoranda yapılacaktır.</p>
 
-                    <button type="button" class="btn btn-primary btn-block">
-                        Siparişi oluştur
-                    </button>
+                    @using (Html.BeginForm("SiparisOlustur", "Siparis", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label for="masaId" class="form-label small text-muted">Masa seçimi (isteğe bağlı)</label>
+                            <select id="masaId" name="masaId" class="form-select form-select-sm">
+                                <option value="">Gel-Al / Masada belirtilecek</option>
+                                @if (masalar != null)
+                                {
+                                    foreach (var m in masalar)
+                                    {
+                                        <option value="@m.Id">Masa @m.MasaNumarasi.ToString("D2") - @m.Bolum</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100" @(Model == null || !Model.Any() ? "disabled" : "")>
+                            Siparişi oluştur
+                        </button>
+                    }
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-

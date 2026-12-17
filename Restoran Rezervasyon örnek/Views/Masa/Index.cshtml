@@ -1,8 +1,8 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model IEnumerable<Restoran_Rezervasyon_örnek.Models.Masa>
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Masa Yönetimi";
+    string seciliDurum = ViewBag.Durum as string;
 }
 
 @section styles {
@@ -18,26 +18,32 @@
         </div>
 
         @Html.ActionLink("Yeni masa ekle", "Create", "Masa", null,
-    new { @class = "btn btn-primary" })
+            new { @class = "btn btn-primary" })
     </div>
 
     <div class="card masa-list-card">
         <div class="card-body">
-            <div class="row masa-filters">
-                <div class="col-md-8 mb-3">
-                    <input type="search" class="form-control"
-                           placeholder="Masa numarası veya bölüm ara" />
+            @using (Html.BeginForm("Index", "Masa", FormMethod.Get))
+            {
+                <div class="row masa-filters">
+                    <div class="col-md-6 mb-3">
+                        <input type="search" name="arama" value="@ViewBag.Arama" class="form-control"
+                               placeholder="Masa numarası veya bölüm ara" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <select name="durum" class="form-control" onchange="this.form.submit()">
+                            <option value="Tüm durumlar" @(string.IsNullOrEmpty(seciliDurum) || seciliDurum == "Tüm durumlar" ? "selected" : "")>Tüm durumlar</option>
+                            <option value="Boş" @(seciliDurum == "Boş" ? "selected" : "")>Boş</option>
+                            <option value="Rezerve" @(seciliDurum == "Rezerve" ? "selected" : "")>Rezerve</option>
+                            <option value="Dolu" @(seciliDurum == "Dolu" ? "selected" : "")>Dolu</option>
+                            <option value="Bakımda" @(seciliDurum == "Bakımda" ? "selected" : "")>Bakımda</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <button type="submit" class="btn btn-outline-secondary w-100">Filtrele</button>
+                    </div>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <select class="form-control">
-                        <option>Tüm durumlar</option>
-                        <option>Boş</option>
-                        <option>Rezerve</option>
-                        <option>Dolu</option>
-                    </select>
-
-                </div>
-            </div>
+            }
 
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -51,55 +57,50 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Masa 01</td>
-                            <td>2 kişi</td>
-                            <td>Salon</td>
-                            <td><span class="table-status status-empty">Boş</span></td>
-                            <td>
-                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 1 },
-    new { @class = "btn btn-sm btn-outline-primary" })
-                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Masa 02</td>
-                            <td>4 kişi</td>
-                            <td>Salon</td>
-                            <td><span class="table-status status-reserved">Rezerve</span></td>
-                            <td>
-                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 2 },
-     new { @class = "btn btn-sm btn-outline-primary" })
-                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Masa 03</td>
-                            <td>4 kişi</td>
-                            <td>Teras</td>
-                            <td><span class="table-status status-occupied">Dolu</span></td>
-                            <td>
-                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 3 },
-    new { @class = "btn btn-sm btn-outline-primary" })
-                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Masa 04</td>
-                            <td>6 kişi</td>
-                            <td>Teras</td>
-                            <td><span class="table-status status-empty">Boş</span></td>
-                            <td>
-                                @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = 4 },
-    new { @class = "btn btn-sm btn-outline-primary" })
-                                <button type="button" class="btn btn-sm btn-outline-danger">Sil</button>
-                            </td>
-                        </tr>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var masa in Model)
+                            {
+                                string durumSinifi = "status-occupied";
+                                if (masa.Durum == "Boş")
+                                {
+                                    durumSinifi = "status-empty";
+                                }
+                                else if (masa.Durum == "Rezerve")
+                                {
+                                    durumSinifi = "status-reserved";
+                                }
+
+                                <tr>
+                                    <td>Masa @masa.MasaNumarasi.ToString("D2")</td>
+                                    <td>@masa.Kapasite kişi</td>
+                                    <td>@masa.Bolum</td>
+                                    <td><span class="table-status @durumSinifi">@masa.Durum</span></td>
+                                    <td>
+                                        @Html.ActionLink("Düzenle", "Edit", "Masa", new { id = masa.Id },
+                                            new { @class = "btn btn-sm btn-outline-primary" })
+
+                                        @using (Html.BeginForm("Delete", "Masa", new { id = masa.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Masa @masa.MasaNumarasi.ToString("D2") silinsin mi?');">
+                                                Sil
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">Kayıtlı masa bulunamadı.</td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 </div>
-
-

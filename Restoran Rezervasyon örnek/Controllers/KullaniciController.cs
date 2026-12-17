@@ -16,6 +16,11 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
+            if (Session["Rol"] != null && Session["Rol"].ToString() == "Admin")
+            {
+                return RedirectToAction("Index", "Admin");
+            }
+
             int kullaniciId = Convert.ToInt32(Session["KullaniciId"]);
             DateTime bugun = DateTime.Today;
 
