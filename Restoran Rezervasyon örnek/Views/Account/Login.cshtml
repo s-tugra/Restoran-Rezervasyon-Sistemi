@@ -14,6 +14,10 @@
             @using (Html.BeginForm("Login", "Account", FormMethod.Post))
             {
                 @Html.AntiForgeryToken()
+                if (TempData["SiparisHata"] != null)
+                {
+                    <div class="alert alert-warning">@TempData["SiparisHata"]</div>
+                }
                 @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 
                 <div class="form-group">

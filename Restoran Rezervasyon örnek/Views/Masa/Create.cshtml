@@ -1,7 +1,6 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model Restoran_Rezervasyon_örnek.Models.Masa
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Yeni masa ekle";
 }
 
@@ -11,40 +10,47 @@
 
     <div class="card shadow-sm">
         <div class="card-body p-4">
-            <div class="mb-3">
-                <label class="form-label">Masa numarası</label>
-                <input type="number" class="form-control" placeholder="Örn. 12" />
-            </div>
+            @using (Html.BeginForm("Create", "Masa", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 
-            <div class="mb-3">
-                <label class="form-label">Kapasite</label>
-                <input type="number" class="form-control" placeholder="Kişi sayısı" />
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Masa numarası</label>
+                    <input type="number" name="MasaNumarasi" value="@(Model != null ? Model.MasaNumarasi.ToString() : "")"
+                           min="1" max="50" class="form-control" placeholder="Örn. 12" required />
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Bölüm</label>
-                <select class="form-select">
-                    <option>Salon</option>
-                    <option>Bahçe</option>
-                    <option>Teras</option>
-                </select>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Kapasite</label>
+                    <input type="number" name="Kapasite" value="@(Model != null ? Model.Kapasite.ToString() : "")"
+                           min="1" max="50" class="form-control" placeholder="Kişi sayısı" required />
+                </div>
 
-            <div class="mb-4">
-                <label class="form-label">Durum</label>
-                <select class="form-select">
-                    <option>Boş</option>
-                    <option>Dolu</option>
-                    <option>Bakımda</option>
-                </select>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Bölüm</label>
+                    <select name="Bolum" class="form-select" required>
+                        <option value="Salon" @(Model != null && Model.Bolum == "Salon" ? "selected" : "")>Salon</option>
+                        <option value="Bahçe" @(Model != null && Model.Bolum == "Bahçe" ? "selected" : "")>Bahçe</option>
+                        <option value="Teras" @(Model != null && Model.Bolum == "Teras" ? "selected" : "")>Teras</option>
+                    </select>
+                </div>
 
-            <button type="button" class="btn btn-primary">Masayı ekle</button>
+                <div class="mb-4">
+                    <label class="form-label">Durum</label>
+                    <select name="Durum" class="form-select" required>
+                        <option value="Boş" @(Model != null && Model.Durum == "Boş" ? "selected" : "")>Boş</option>
+                        <option value="Rezerve" @(Model != null && Model.Durum == "Rezerve" ? "selected" : "")>Rezerve</option>
+                        <option value="Dolu" @(Model != null && Model.Durum == "Dolu" ? "selected" : "")>Dolu</option>
+                        <option value="Bakımda" @(Model != null && Model.Durum == "Bakımda" ? "selected" : "")>Bakımda</option>
+                    </select>
+                </div>
 
-            @Html.ActionLink("Vazgeç", "Index", "Masa", null,
-                new { @class = "btn btn-outline-secondary ms-2" })
+                <button type="submit" class="btn btn-primary">Masayı ekle</button>
+
+                @Html.ActionLink("Vazgeç", "Index", "Masa", null,
+                    new { @class = "btn btn-outline-secondary ms-2" })
+            }
         </div>
     </div>
 </div>
-
-

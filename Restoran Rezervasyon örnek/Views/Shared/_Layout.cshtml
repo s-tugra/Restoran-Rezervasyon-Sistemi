@@ -1,10 +1,21 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var sepet = Session["Sepet"] as System.Collections.Generic.List<Restoran_Rezervasyon_örnek.Models.SepetKalemi>;
+    int sepetAdet = 0;
+    if (sepet != null)
+    {
+        foreach (var k in sepet)
+        {
+            sepetAdet += k.Adet;
+        }
+    }
+}
+<!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - ASP.NET Uygulamam</title>
+    <title>@ViewBag.Title - Sofra Restoran</title>
     @Styles.Render("~/Content/css")
     @RenderSection("styles", required: false)
     @Scripts.Render("~/bundles/modernizr")
@@ -25,19 +36,46 @@
                     <li class="nav-item">
                         @Html.ActionLink("Menü", "Index", "Menu", null, new { @class = "nav-link" })
                     </li>
+                    @if (Session["KullaniciId"] != null)
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("Rezervasyon", "Create", "Rezervasyon", null, new { @class = "nav-link" })
+                        </li>
+                    }
                 </ul>
 
                 <ul class="navbar-nav ml-auto ms-auto">
                     <li class="nav-item">
-                        @Html.ActionLink("Sepetim", "Index", "Siparis", null, new { @class = "nav-link" })
+                        @Html.ActionLink(sepetAdet > 0 ? "Sepetim (" + sepetAdet + ")" : "Sepetim", "Index", "Siparis", null, new { @class = "nav-link" })
                     </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Giriş Yap", "Login", "Account", null, new { @class = "nav-link" })
-                    </li>
+                    @if (Session["KullaniciId"] != null)
+                    {
+                        if (Session["Rol"] != null && Session["Rol"].ToString() == "Admin")
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Admin Paneli", "Index", "Admin", null, new { @class = "nav-link" })
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Hesabım", "Index", "Kullanici", null, new { @class = "nav-link" })
+                            </li>
+                        }
+                        <li class="nav-item">
+                            @Html.ActionLink("Çıkış Yap", "Logout", "Account", null, new { @class = "nav-link" })
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("Giriş Yap", "Login", "Account", null, new { @class = "nav-link" })
+                        </li>
+                    }
                 </ul>
             </div>
         </div>
-    </nav>    
+    </nav>
     <div class="container body-content">
         @RenderBody()
         <hr />

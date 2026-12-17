@@ -1,8 +1,8 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model IEnumerable<Restoran_Rezervasyon_örnek.Models.Menu>
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Menü Yönetimi";
+    string seciliKategori = ViewBag.Kategori as string;
 }
 
 @section styles {
@@ -18,26 +18,39 @@
         </div>
 
         @Html.ActionLink("Yeni ürün ekle", "Create", "Menu", null,
-    new { @class = "btn btn-primary" })
+            new { @class = "btn btn-primary" })
     </div>
+
+    @if (TempData["MenuMesaj"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["MenuMesaj"]
+        </div>
+    }
 
     <div class="card menu-admin-card">
         <div class="card-body">
-            <div class="row">
-                <div class="col-md-8 mb-3">
-                    <input type="search" class="form-control"
-                           placeholder="Ürün adı ara" />
+            @using (Html.BeginForm("Yonetim", "Menu", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <input type="search" name="arama" value="@ViewBag.Arama" class="form-control"
+                               placeholder="Ürün adı ara" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <select name="kategori" class="form-control" onchange="this.form.submit()">
+                            <option value="Tüm kategoriler" @(string.IsNullOrEmpty(seciliKategori) || seciliKategori == "Tüm kategoriler" ? "selected" : "")>Tüm kategoriler</option>
+                            <option value="Başlangıç" @(seciliKategori == "Başlangıç" ? "selected" : "")>Başlangıç</option>
+                            <option value="Ana yemek" @(seciliKategori == "Ana yemek" ? "selected" : "")>Ana yemek</option>
+                            <option value="Tatlı" @(seciliKategori == "Tatlı" ? "selected" : "")>Tatlı</option>
+                            <option value="İçecek" @(seciliKategori == "İçecek" ? "selected" : "")>İçecek</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <button type="submit" class="btn btn-outline-secondary w-100">Filtrele</button>
+                    </div>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <select class="form-control">
-                        <option>Tüm kategoriler</option>
-                        <option>Başlangıç</option>
-                        <option>Ana yemek</option>
-                        <option>Tatlı</option>
-                        <option>İçecek</option>
-                    </select>
-                </div>
-            </div>
+            }
 
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -51,50 +64,36 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Ev yapımı mantı</td>
-                            <td>Ana yemek</td>
-                            <td>₺260</td>
-                            <td><span class="product-status product-active">Yayında</span></td>
-                            <td>
-                                @Html.ActionLink("Düzenle", "Edit", "Menu",
-                                    new { id = 1 },
-                                    new { @class = "btn btn-sm btn-outline-primary" })
-                                @Html.ActionLink("Sil", "Delete", "Menu", new { id = 1 },
-                                     new { @class = "btn btn-sm btn-outline-danger" })
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Izgara tavuk</td>
-                            <td>Ana yemek</td>
-                            <td>₺320</td>
-                            <td><span class="product-status product-active">Yayında</span></td>
-                            <td>
-                                @Html.ActionLink("Düzenle", "Edit", "Menu",
-                                   new { id = 2 },
-                                   new { @class = "btn btn-sm btn-outline-primary" })
-                                @Html.ActionLink("Sil", "Delete", "Menu", new { id = 2 },
-                                    new { @class = "btn btn-sm btn-outline-danger" })
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Fırın sütlaç</td>
-                            <td>Tatlı</td>
-                            <td>₺145</td>
-                            <td><span class="product-status product-hidden">Yayında değil</span></td>
-                            <td>
-                                @Html.ActionLink("Düzenle", "Edit", "Menu",
-                                new { id = 3 },
-                                new { @class = "btn btn-sm btn-outline-primary" })
-                                @Html.ActionLink("Sil", "Delete", "Menu", new { id = 3 },
-                                      new { @class = "btn btn-sm btn-outline-danger" })
-                            </td>
-                        </tr>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var urun in Model)
+                            {
+                                string durumSinifi = urun.Durum == "Yayında" ? "product-active" : "product-hidden";
+                                <tr>
+                                    <td>@urun.UrunAdi</td>
+                                    <td>@urun.Kategori</td>
+                                    <td>₺@urun.Fiyat.ToString("0.##")</td>
+                                    <td><span class="product-status @durumSinifi">@urun.Durum</span></td>
+                                    <td>
+                                        @Html.ActionLink("Düzenle", "Edit", "Menu",
+                                            new { id = urun.Id },
+                                            new { @class = "btn btn-sm btn-outline-primary" })
+                                        @Html.ActionLink("Sil", "Delete", "Menu",
+                                            new { id = urun.Id },
+                                            new { @class = "btn btn-sm btn-outline-danger" })
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">Kayıtlı ürün bulunamadı.</td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 </div>
-
-
