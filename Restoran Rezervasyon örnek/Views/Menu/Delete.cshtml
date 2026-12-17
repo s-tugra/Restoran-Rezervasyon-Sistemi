@@ -1,7 +1,6 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
+﻿@model Restoran_Rezervasyon_örnek.Models.Menu
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Ürünü sil";
 }
 
@@ -16,17 +15,19 @@
             </p>
 
             <div class="alert alert-warning">
-                Silinecek ürün: <strong>Ev yapımı mantı</strong>
+                Silinecek ürün: <strong>@Model.UrunAdi</strong> (₺@Model.Fiyat.ToString("0.##") · @Model.Kategori)
             </div>
 
-            <button type="button" class="btn btn-danger">
-                Evet, ürünü sil
-            </button>
+            @using (Html.BeginForm("Delete", "Menu", new { id = Model.Id }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger">
+                    Evet, ürünü sil
+                </button>
 
-            @Html.ActionLink("Vazgeç", "Yonetim", "Menu", null,
-                new { @class = "btn btn-outline-secondary ms-2" })
+                @Html.ActionLink("Vazgeç", "Yonetim", "Menu", null,
+                    new { @class = "btn btn-outline-secondary ms-2" })
+            }
         </div>
     </div>
 </div>
-
-
