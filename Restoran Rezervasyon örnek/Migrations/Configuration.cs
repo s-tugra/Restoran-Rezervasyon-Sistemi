@@ -4,6 +4,7 @@
     using System.Data.Entity;
     using System.Data.Entity.Migrations;
     using System.Linq;
+    using Restoran_Rezervasyon_örnek.Models;
 
     internal sealed class Configuration : DbMigrationsConfiguration<Restoran_Rezervasyon_örnek.Models.AppDbContext>
     {
@@ -14,10 +15,124 @@
 
         protected override void Seed(Restoran_Rezervasyon_örnek.Models.AppDbContext context)
         {
-            //  This method will be called after migrating to the latest version.
+            // 1. Kullanıcılar
+            context.Kullanicilar.AddOrUpdate(
+                k => k.KullaniciAdi,
+                new Kullanici { AdSoyad = "Tuğra", KullaniciAdi = "tugra", Sifre = "1234", Rol = "Admin" },
+                new Kullanici { AdSoyad = "Ahmet Yılmaz", KullaniciAdi = "ahmet", Sifre = "1234", Rol = "Kullanici" },
+                new Kullanici { AdSoyad = "Zeynep Kaya", KullaniciAdi = "zeynep", Sifre = "1234", Rol = "Kullanici" },
+                new Kullanici { AdSoyad = "Mehmet Demir", KullaniciAdi = "mehmet", Sifre = "1234", Rol = "Kullanici" },
+                new Kullanici { AdSoyad = "Elif Çelik", KullaniciAdi = "elif", Sifre = "1234", Rol = "Kullanici" }
+            );
 
-            //  You can use the DbSet<T>.AddOrUpdate() helper extension method
-            //  to avoid creating duplicate seed data.
+            // 2. Masalar
+            context.Masalar.AddOrUpdate(
+                m => m.MasaNumarasi,
+                new Masa { MasaNumarasi = 1, Kapasite = 2, Bolum = "İç Mekan", Durum = "Müsait" },
+                new Masa { MasaNumarasi = 2, Kapasite = 4, Bolum = "İç Mekan", Durum = "Dolu" },
+                new Masa { MasaNumarasi = 3, Kapasite = 4, Bolum = "Bahçe", Durum = "Rezerve" },
+                new Masa { MasaNumarasi = 4, Kapasite = 6, Bolum = "Bahçe", Durum = "Müsait" },
+                new Masa { MasaNumarasi = 5, Kapasite = 8, Bolum = "Teras", Durum = "Müsait" },
+                new Masa { MasaNumarasi = 6, Kapasite = 10, Bolum = "VIP", Durum = "Müsait" }
+            );
+
+            // 3. Menü Ürünleri
+            context.Menuler.AddOrUpdate(
+                u => u.UrunAdi,
+                new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Çorbalar", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Aktif" },
+                new Menu { UrunAdi = "Adana Kebap", Fiyat = 320m, Kategori = "Ana Yemekler", Aciklama = "Zırh kıyması, közlenmiş biber, domates ve sumaklı soğan ile", Durum = "Aktif" },
+                new Menu { UrunAdi = "Izgara Tavuk Şiş", Fiyat = 260m, Kategori = "Ana Yemekler", Aciklama = "Özel marine edilmiş tavuk şiş, pilav ve mevsim salata ile", Durum = "Aktif" },
+                new Menu { UrunAdi = "Künefe", Fiyat = 180m, Kategori = "Tatlılar", Aciklama = "Hatay peynirli, Antep fıstıklı sıcak künefe", Durum = "Aktif" },
+                new Menu { UrunAdi = "Yayık Ayran", Fiyat = 45m, Kategori = "İçecekler", Aciklama = "Bol köpüklü ev yapımı yayık ayran", Durum = "Aktif" },
+                new Menu { UrunAdi = "Şalgam Suyu", Fiyat = 40m, Kategori = "İçecekler", Aciklama = "Acılı veya acısız Adana şalgamı", Durum = "Aktif" }
+            );
+
+            // İlişkili tablolar için önce üstteki kayıtların ID'lerini oluştur
+            context.SaveChanges();
+
+            // Gerçek ID'leri veritabanından çek (Foreign Key hatası almamak için)
+            var ahmet = context.Kullanicilar.FirstOrDefault(k => k.KullaniciAdi == "ahmet");
+            var zeynep = context.Kullanicilar.FirstOrDefault(k => k.KullaniciAdi == "zeynep");
+            var masa2 = context.Masalar.FirstOrDefault(m => m.MasaNumarasi == 2);
+            var masa3 = context.Masalar.FirstOrDefault(m => m.MasaNumarasi == 3);
+
+            // 4. Örnek Rezervasyonlar (Tablo boşsa ekle)
+            if (!context.Rezervasyonlar.Any() && ahmet != null && zeynep != null && masa2 != null && masa3 != null)
+            {
+                context.Rezervasyonlar.Add(new Rezervasyon
+                {
+                    AdSoyad = ahmet.AdSoyad,
+                    Telefon = "0532 111 22 33",
+                    Tarih = DateTime.Today.AddDays(1),
+                    Saat = "19:30",
+                    KisiSayisi = 4,
+                    Not = "Bahçe tarafında sakin bir masa olsun.",
+                    Durum = "Onaylandı",
+                    KullaniciId = ahmet.Id,
+                    MasaId = masa3.Id
+                });
+
+                context.Rezervasyonlar.Add(new Rezervasyon
+                {
+                    AdSoyad = zeynep.AdSoyad,
+                    Telefon = "0542 444 55 66",
+                    Tarih = DateTime.Today.AddDays(2),
+                    Saat = "20:00",
+                    KisiSayisi = 2,
+                    Not = "Doğum günü kutlaması.",
+                    Durum = "Beklemede",
+                    KullaniciId = zeynep.Id,
+                    MasaId = masa2.Id
+                });
+
+                context.SaveChanges();
+            }
+
+            // 5. Örnek Siparişler ve Sipariş Detayları (Tablo boşsa ekle)
+            if (!context.Siparisler.Any() && ahmet != null && zeynep != null && masa2 != null)
+            {
+                var corba = context.Menuler.FirstOrDefault(m => m.UrunAdi == "Mercimek Çorbası");
+                var kebap = context.Menuler.FirstOrDefault(m => m.UrunAdi == "Adana Kebap");
+                var tavuk = context.Menuler.FirstOrDefault(m => m.UrunAdi == "Izgara Tavuk Şiş");
+                var kunefe = context.Menuler.FirstOrDefault(m => m.UrunAdi == "Künefe");
+                var ayran = context.Menuler.FirstOrDefault(m => m.UrunAdi == "Yayık Ayran");
+                var salgam = context.Menuler.FirstOrDefault(m => m.UrunAdi == "Şalgam Suyu");
+
+                if (corba != null && kebap != null && tavuk != null && kunefe != null && ayran != null && salgam != null)
+                {
+                    var siparis1 = new Siparis
+                    {
+                        SiparisTarihi = DateTime.Now.AddHours(-2),
+                        ToplamTutar = 910m, // (2x320) + (2x45) + (1x180)
+                        Durum = "Tamamlandı",
+                        KullaniciId = ahmet.Id,
+                        MasaId = masa2.Id
+                    };
+
+                    var siparis2 = new Siparis
+                    {
+                        SiparisTarihi = DateTime.Now.AddMinutes(-20),
+                        ToplamTutar = 390m, // (1x90) + (1x260) + (1x40)
+                        Durum = "Hazırlanıyor",
+                        KullaniciId = zeynep.Id,
+                        MasaId = null // Gel-al sipariş örneği
+                    };
+
+                    context.Siparisler.Add(siparis1);
+                    context.Siparisler.Add(siparis2);
+                    context.SaveChanges();
+
+                    context.SiparisDetaylari.Add(new SiparisDetay { SiparisId = siparis1.Id, MenuId = kebap.Id, Adet = 2, BirimFiyat = kebap.Fiyat });
+                    context.SiparisDetaylari.Add(new SiparisDetay { SiparisId = siparis1.Id, MenuId = ayran.Id, Adet = 2, BirimFiyat = ayran.Fiyat });
+                    context.SiparisDetaylari.Add(new SiparisDetay { SiparisId = siparis1.Id, MenuId = kunefe.Id, Adet = 1, BirimFiyat = kunefe.Fiyat });
+
+                    context.SiparisDetaylari.Add(new SiparisDetay { SiparisId = siparis2.Id, MenuId = corba.Id, Adet = 1, BirimFiyat = corba.Fiyat });
+                    context.SiparisDetaylari.Add(new SiparisDetay { SiparisId = siparis2.Id, MenuId = tavuk.Id, Adet = 1, BirimFiyat = tavuk.Fiyat });
+                    context.SiparisDetaylari.Add(new SiparisDetay { SiparisId = siparis2.Id, MenuId = salgam.Id, Adet = 1, BirimFiyat = salgam.Fiyat });
+
+                    context.SaveChanges();
+                }
+            }
         }
     }
 }

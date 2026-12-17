@@ -62,4 +62,22 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             return RedirectToAction("Index");
         }
         [HttpPost]
-        public ActionResult DurumGuncelle(
+     
+        public ActionResult DurumGuncelle(int id, string durum)
+        {
+            if (Session["Rol"]?.ToString() != "Admin")
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var siparis = db.Siparisler.Find(id);
+            if (siparis != null && !string.IsNullOrWhiteSpace(durum))
+            {
+                siparis.Durum = durum;
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
+    }
+}
