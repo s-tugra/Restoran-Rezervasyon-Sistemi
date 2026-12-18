@@ -31,7 +31,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         public ActionResult Index()
         {
             var sepet = SepetiGetir();
-            ViewBag.Masalar = db.Masalar.Where(x => x.Durum != "Bakımda").OrderBy(x => x.MasaNumarasi).ToList();
+            ViewBag.Masalar = db.Masalar.OrderBy(x => x.MasaNumarasi).ToList();
 
             if (Session["KullaniciId"] != null)
             {

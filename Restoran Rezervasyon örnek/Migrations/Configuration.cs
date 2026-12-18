@@ -28,13 +28,19 @@
             // 2. Masalar
             context.Masalar.AddOrUpdate(
                 m => m.MasaNumarasi,
-                new Masa { MasaNumarasi = 1, Kapasite = 2, Bolum = "İç Mekan", Durum = "Müsait" },
+                new Masa { MasaNumarasi = 1, Kapasite = 2, Bolum = "İç Mekan", Durum = "Boş" },
                 new Masa { MasaNumarasi = 2, Kapasite = 4, Bolum = "İç Mekan", Durum = "Dolu" },
                 new Masa { MasaNumarasi = 3, Kapasite = 4, Bolum = "Bahçe", Durum = "Rezerve" },
-                new Masa { MasaNumarasi = 4, Kapasite = 6, Bolum = "Bahçe", Durum = "Müsait" },
-                new Masa { MasaNumarasi = 5, Kapasite = 8, Bolum = "Teras", Durum = "Müsait" },
-                new Masa { MasaNumarasi = 6, Kapasite = 10, Bolum = "VIP", Durum = "Müsait" }
+                new Masa { MasaNumarasi = 4, Kapasite = 6, Bolum = "Bahçe", Durum = "Boş" },
+                new Masa { MasaNumarasi = 5, Kapasite = 8, Bolum = "Teras", Durum = "Boş" },
+                new Masa { MasaNumarasi = 6, Kapasite = 10, Bolum = "VIP", Durum = "Boş" }
             );
+
+            // Eski kayıtlarda kalan Müsait veya Bakımda durumlarını Boş olarak güncelle
+            foreach (var eskiMasa in context.Masalar.Where(m => m.Durum == "Müsait" || m.Durum == "Bakımda").ToList())
+            {
+                eskiMasa.Durum = "Boş";
+            }
 
             // 3. Menü Ürünleri
             context.Menuler.AddOrUpdate(
