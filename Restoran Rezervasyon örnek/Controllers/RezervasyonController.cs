@@ -72,7 +72,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             }
 
             ViewBag.VarsayilanAdSoyad = Session["AdSoyad"] != null ? Session["AdSoyad"].ToString() : "";
-            ViewBag.Masalar = db.Masalar.Where(x => x.Durum != "Bakımda").OrderBy(x => x.MasaNumarasi).ToList();
+            ViewBag.Masalar = db.Masalar.Where(x => x.Durum != "Bakımda" && x.Bolum != "VIP").OrderBy(x => x.MasaNumarasi).ToList();
             return View();
         }
 
@@ -92,6 +92,15 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             if (rezervasyon.Tarih.Date < DateTime.Today)
             {
                 ModelState.AddModelError("", "Geçmiş bir tarih için rezervasyon oluşturulamaz.");
+            }
+
+            TimeSpan secilenSaat;
+            if (string.IsNullOrWhiteSpace(rezervasyon.Saat) ||
+                !TimeSpan.TryParse(rezervasyon.Saat, out secilenSaat) ||
+                secilenSaat < new TimeSpan(10, 0, 0) ||
+                secilenSaat > new TimeSpan(22, 0, 0))
+            {
+                ModelState.AddModelError("Saat", "Rezervasyon saati 10:00 ile 22:00 arasında olmalıdır.");
             }
 
             DateTime secilenGun = rezervasyon.Tarih.Date;
@@ -119,7 +128,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                     .ToList();
 
                 var uygunMasa = db.Masalar
-                    .Where(x => x.Durum != "Bakımda" && x.Kapasite >= rezervasyon.KisiSayisi && !doluMasaIdleri.Contains(x.Id))
+                    .Where(x => x.Durum != "Bakımda" && x.Bolum != "VIP" && x.Kapasite >= rezervasyon.KisiSayisi && !doluMasaIdleri.Contains(x.Id))
                     .OrderBy(x => x.Kapasite)
                     .ThenBy(x => x.MasaNumarasi)
                     .FirstOrDefault();
@@ -145,7 +154,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             }
 
             ViewBag.VarsayilanAdSoyad = rezervasyon.AdSoyad;
-            ViewBag.Masalar = db.Masalar.Where(x => x.Durum != "Bakımda").OrderBy(x => x.MasaNumarasi).ToList();
+            ViewBag.Masalar = db.Masalar.Where(x => x.Durum != "Bakımda" && x.Bolum != "VIP").OrderBy(x => x.MasaNumarasi).ToList();
             return View(rezervasyon);
         }
 
