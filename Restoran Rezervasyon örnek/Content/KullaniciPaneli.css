@@ -11,6 +11,27 @@
     padding: 28px;
 }
 
+    .customer-welcome .account-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: #fffaf5;
+        border: 1px solid #dcc8b6;
+        border-radius: 999px;
+        color: #8b3f32;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        line-height: 1;
+        margin-bottom: 14px;
+        padding: 6px 13px;
+        box-shadow: 0 1px 3px rgba(80, 49, 40, 0.08);
+    }
+
+    .customer-welcome .account-badge-icon {
+        flex-shrink: 0;
+    }
+
     .customer-welcome h1 {
         color: #503128;
         margin: 0 0 8px;
