@@ -8,7 +8,7 @@
 }
 
 @section styles {
-    <link href="@Url.Content("~/Content/Kullanici.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/KullaniciPaneli.css")" rel="stylesheet" />
 }
 
 <div class="kullanici-panel">
@@ -17,15 +17,14 @@
         <div class="alert alert-success">@TempData["RezervasyonMesaj"]</div>
     }
     <section class="customer-welcome">
-        <p class="home-eyebrow">HESABIM</p>
+    <br/>
+
+        <h2 class="home-eyebrow">HESABIM</h2>
         <h1>Hoş geldin, @ViewBag.AdSoyad!</h1>
         <p>Rezervasyonlarını ve siparişlerini buradan takip edebilirsin.</p>
-        <a href="@Url.Action("Index", "Menu")" class="btn btn-primary">
-            Menüyü incele
-        </a>
     </section><br />
 
-    <div class="row">
+    <div class="row customer-cards">
         <div class="col-md-6 mb-4">
             <div class="card customer-action-card">
                 <div class="card-body">
@@ -69,10 +68,7 @@
                     {
                         <p>Henüz aktif bir rezervasyon görünmüyor.</p>
                     }
-                    <a href="@Url.Action("Create", "Rezervasyon")"
-                       class="btn btn-primary">
-                        Rezervasyon oluştur
-                    </a>
+
                 </div>
             </div>
         </div>

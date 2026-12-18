@@ -32,8 +32,38 @@
 
     .customer-action-card .card-body,
     .customer-status-card .card-body {
+        display: flex;
+        flex-direction: column;
         padding: 22px;
     }
+
+        .customer-action-card .card-body .btn,
+        .customer-status-card .card-body .btn {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+/* Tüm kartlar (üst ve alt satır) aynı boyutta olsun */
+.customer-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 24px;
+    margin: 0;
+}
+
+    .customer-cards > [class*="col-"] {
+        width: auto;
+        max-width: none;
+        margin: 0 !important;
+        padding: 0;
+    }
+
+@media (max-width: 767.98px) {
+    .customer-cards {
+        grid-template-columns: 1fr;
+    }
+}
 
 .customer-card-label {
     color: #8b3f32;
