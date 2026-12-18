@@ -82,6 +82,18 @@ body {
     background-color: #65382e !important;
 }
 
+.navbar-wide {
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+@media (max-width: 767.98px) {
+    .navbar-wide {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
 .navbar.navbar-dark .navbar-brand,
 .navbar.navbar-dark .navbar-nav .nav-link {
     color: #fffaf5 !important;
