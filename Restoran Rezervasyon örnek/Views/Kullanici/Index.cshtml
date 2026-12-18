@@ -17,6 +17,7 @@
         <div class="alert alert-success">@TempData["RezervasyonMesaj"]</div>
     }
     <section class="customer-welcome">
+
         <span class="home-eyebrow account-badge">
             <svg class="account-badge-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4"></circle>
@@ -24,14 +25,16 @@
             </svg>
             HESABIM
         </span>
+
+    <br/>
+
+        <h2 class="home-eyebrow">HESABIM</h2>
+
         <h1>Hoş geldin, @ViewBag.AdSoyad!</h1>
         <p>Rezervasyonlarını ve siparişlerini buradan takip edebilirsin.</p>
-        <a href="@Url.Action("Index", "Menu")" class="btn btn-primary">
-            Menüyü incele
-        </a>
     </section><br />
 
-    <div class="row">
+    <div class="row customer-cards">
         <div class="col-md-6 mb-4">
             <div class="card customer-action-card">
                 <div class="card-body">
@@ -75,10 +78,7 @@
                     {
                         <p>Henüz aktif bir rezervasyon görünmüyor.</p>
                     }
-                    <a href="@Url.Action("Create", "Rezervasyon")"
-                       class="btn btn-primary">
-                        Rezervasyon oluştur
-                    </a>
+
                 </div>
             </div>
         </div>
