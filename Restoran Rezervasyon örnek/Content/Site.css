@@ -87,6 +87,21 @@ body {
     color: #fffaf5 !important;
 }
 
+.navbar-brand-with-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.navbar-brand-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
     .navbar.navbar-dark .navbar-nav .nav-link {
         display: inline-flex;
         align-items: center;

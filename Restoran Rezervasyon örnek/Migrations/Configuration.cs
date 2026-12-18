@@ -32,14 +32,29 @@
                 new Masa { MasaNumarasi = 2, Kapasite = 4, Bolum = "İç Mekan", Durum = "Dolu" },
                 new Masa { MasaNumarasi = 3, Kapasite = 4, Bolum = "Bahçe", Durum = "Rezerve" },
                 new Masa { MasaNumarasi = 4, Kapasite = 6, Bolum = "Bahçe", Durum = "Boş" },
-                new Masa { MasaNumarasi = 5, Kapasite = 8, Bolum = "Teras", Durum = "Boş" },
-                new Masa { MasaNumarasi = 6, Kapasite = 10, Bolum = "VIP", Durum = "Boş" }
+                new Masa { MasaNumarasi = 5, Kapasite = 8, Bolum = "Teras", Durum = "Boş" }
             );
 
             // Eski kayıtlarda kalan Müsait veya Bakımda durumlarını Boş olarak güncelle
             foreach (var eskiMasa in context.Masalar.Where(m => m.Durum == "Müsait" || m.Durum == "Bakımda").ToList())
             {
                 eskiMasa.Durum = "Boş";
+            }
+
+            // Eski seed'den kalan VIP masaları varsa temizle
+            var vipMasalar = context.Masalar.Where(m => m.Bolum == "VIP").ToList();
+            if (vipMasalar.Any())
+            {
+                var vipIds = vipMasalar.Select(m => m.Id).ToList();
+                foreach (var r in context.Rezervasyonlar.Where(r => r.MasaId.HasValue && vipIds.Contains(r.MasaId.Value)))
+                {
+                    r.MasaId = null;
+                }
+                foreach (var s in context.Siparisler.Where(s => s.MasaId.HasValue && vipIds.Contains(s.MasaId.Value)))
+                {
+                    s.MasaId = null;
+                }
+                context.Masalar.RemoveRange(vipMasalar);
             }
 
             // 3. Menü Ürünleri

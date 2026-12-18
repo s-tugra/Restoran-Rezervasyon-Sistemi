@@ -217,6 +217,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                 siparis.Durum = durum;
                 db.SaveChanges();
                 TempData["SiparisYonetimMesaj"] = "#" + id + " numaralı siparişin durumu '" + durum + "' olarak güncellendi.";
+                TempData["SiparisYonetimMesajTipi"] = durum == "İptal edildi" ? "alert-danger" : "alert-success";
             }
 
             return RedirectToAction("Yonetim");

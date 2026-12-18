@@ -64,8 +64,10 @@
                             <div class="form-group col-md-4 mb-3">
                                 <label for="saat">Saat *</label>
                                 <input id="saat" name="Saat" type="time"
+                                       min="10:00" max="22:00"
                                        value="@(Model != null && !string.IsNullOrEmpty(Model.Saat) ? Model.Saat : "19:00")"
                                        class="form-control" required />
+                                <small class="form-text text-muted">10:00 - 22:00 arası</small>
                             </div>
 
                             <div class="form-group col-md-4 mb-3">

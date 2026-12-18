@@ -13,7 +13,10 @@
 
     @if (TempData["SiparisYonetimMesaj"] != null)
     {
-        <div class="alert alert-success">@TempData["SiparisYonetimMesaj"]</div>
+        var mesaj = TempData["SiparisYonetimMesaj"].ToString();
+        var alertSinifi = (TempData["SiparisYonetimMesajTipi"] as string)
+            ?? (mesaj.Contains("'İptal edildi'") ? "alert-danger" : "alert-success");
+        <div class="alert @alertSinifi">@mesaj</div>
     }
 
     <div class="row g-3 mb-4">
