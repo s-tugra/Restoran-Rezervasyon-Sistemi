@@ -41,6 +41,7 @@
                     <label for="kategori">Kategori *</label>
                     <select id="kategori" name="Kategori" class="form-control" required>
                         <option value="">Kategori seç</option>
+                        <option value="Çorba" @(Model != null && Model.Kategori == "Çorba" ? "selected" : "")>Çorba</option>
                         <option value="Başlangıç" @(Model != null && Model.Kategori == "Başlangıç" ? "selected" : "")>Başlangıç</option>
                         <option value="Ana yemek" @(Model != null && Model.Kategori == "Ana yemek" ? "selected" : "")>Ana yemek</option>
                         <option value="Tatlı" @(Model != null && Model.Kategori == "Tatlı" ? "selected" : "")>Tatlı</option>

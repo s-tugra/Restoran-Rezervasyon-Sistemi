@@ -56,8 +56,11 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
             }
 
             if (!string.IsNullOrWhiteSpace(kategori) && kategori != "Tüm kategoriler") {
-                if (kategori == "Başlangıç") {
-                    sorgu = sorgu.Where(x => x.Kategori == "Başlangıç" || x.Kategori == "Çorbalar");
+                if (kategori == "Çorba") {
+                    sorgu = sorgu.Where(x => x.Kategori == "Çorba" || x.Kategori == "Çorbalar");
+                }
+                else if (kategori == "Başlangıç") {
+                    sorgu = sorgu.Where(x => x.Kategori == "Başlangıç");
                 }
                 else if (kategori == "Ana yemek") {
                     sorgu = sorgu.Where(x => x.Kategori == "Ana yemek" || x.Kategori == "Ana Yemekler");
