@@ -229,20 +229,67 @@ body {
     background: linear-gradient(135deg, #713b30, #b66b43);
     border-radius: 8px;
     display: flex;
-    height: 190px;
+    height: 210px;
     justify-content: space-between;
     overflow: hidden;
     padding: 16px;
     position: relative;
 }
 
-    .featured-dish-art > span {
+    .featured-dish-art.has-photo {
+        display: block;
+        padding: 0;
+    }
+
+    .featured-dish-art.has-photo > span {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+    }
+
+.featured-dish-art > span {
+        background-color: rgba(60, 35, 25, 0.72);
+        border-radius: 14px;
         color: #fffaf5;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 1px;
+        padding: 5px 10px;
         position: relative;
         z-index: 1;
+    }
+
+.featured-dish-art-link {
+    display: block;
+    text-decoration: none;
+}
+
+.featured-dish-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.featured-preview-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+    .featured-preview-card .featured-dish-info {
+        align-items: flex-start;
+        flex: 1;
+        gap: 12px;
+    }
+
+    .featured-preview-card .featured-dish-info strong {
+        flex-shrink: 0;
+        white-space: nowrap;
     }
 
 .featured-plate {
