@@ -59,17 +59,54 @@
 
             context.Menuler.AddOrUpdate(
                 u => u.UrunAdi,
-                new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Başlangıç", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Çorba", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "Domates Çorbası", Fiyat = 95m, Kategori = "Çorba", Aciklama = "Rendelenmiş kaşar peyniri, kıtır ekmek ve taze limon eşliğinde kremalı domates çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "İşkembe Çorbası", Fiyat = 145m, Kategori = "Çorba", Aciklama = "Sarımsaklı sirke sosu, tereyağlı pul biber ve limon ile geleneksel işkembe çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "Yayla Çorbası", Fiyat = 90m, Kategori = "Çorba", Aciklama = "Tereyağında kızdırılmış kuru nane ve süzme yoğurtla hazırlanan geleneksel yayla çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "Ezogelin Çorbası", Fiyat = 95m, Kategori = "Çorba", Aciklama = "Kırmızı mercimek, bulgur, tereyağlı nane ve pul biberle hazırlanan sıcacık ezogelin çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "Fırın Makarna", Fiyat = 140m, Kategori = "Başlangıç", Aciklama = "Beşamel soslu ve üzeri kızarmış kaşar peynirli fırın makarna", Durum = "Yayında" },
+                new Menu { UrunAdi = "Sigara Böreği", Fiyat = 120m, Kategori = "Başlangıç", Aciklama = "Çıtır yufkada beyaz peynirli, yoğurt sos ve limon eşliğinde sigara böreği", Durum = "Yayında" },
+                new Menu { UrunAdi = "Paçanga Böreği", Fiyat = 155m, Kategori = "Başlangıç", Aciklama = "Pastırma, kaşar peyniri, domates ve biberle hazırlanan çıtır paçanga böreği", Durum = "Yayında" },
+                new Menu { UrunAdi = "Humus", Fiyat = 110m, Kategori = "Başlangıç", Aciklama = "Zeytinyağı, sumak, kimyon ve sıcak pita ekmeği eşliğinde geleneksel humus", Durum = "Yayında" },
+                new Menu { UrunAdi = "Çiğ Köfte", Fiyat = 125m, Kategori = "Başlangıç", Aciklama = "Marul, limon, nar ekşisi, turşu biber ve taze lavaş eşliğinde el yoğurması çiğ köfte", Durum = "Yayında" },
+                new Menu { UrunAdi = "Kaşarlı Mantar Güveç", Fiyat = 145m, Kategori = "Başlangıç", Aciklama = "Tereyağlı güveçte üzeri nar gibi kızarmış erimiş kaşar peynirli taze mantar", Durum = "Yayında" },
+                new Menu { UrunAdi = "İçli Köfte", Fiyat = 150m, Kategori = "Başlangıç", Aciklama = "İnce bulgur dış harcı, cevizli kıyma dolgusu, limon ve turşu biber eşliğinde kızarmış içli köfte", Durum = "Yayında" },
+                new Menu { UrunAdi = "Tavuklu Sezar Salata", Fiyat = 185m, Kategori = "Başlangıç", Aciklama = "Izgara tavuk dilimleri, marul, kruton ekmek, parmesan peyniri ve özel Sezar sosu ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Çoban Salata", Fiyat = 95m, Kategori = "Başlangıç", Aciklama = "Taze domates, salatalık, yeşil biber, kırmızı soğan, maydanoz, zeytinyağı ve limon sosu ile", Durum = "Yayında" },
                 new Menu { UrunAdi = "Adana Kebap", Fiyat = 320m, Kategori = "Ana yemek", Aciklama = "Zırh kıyması, közlenmiş biber, domates ve sumaklı soğan ile", Durum = "Yayında" },
                 new Menu { UrunAdi = "Izgara Tavuk Şiş", Fiyat = 260m, Kategori = "Ana yemek", Aciklama = "Özel marine edilmiş tavuk şiş, pilav ve mevsim salata ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Izgara Tavuk Göğsü", Fiyat = 250m, Kategori = "Ana yemek", Aciklama = "Kekik ve ızgara limon eşliğinde özel marine edilmiş ızgara tavuk göğsü", Durum = "Yayında" },
+                new Menu { UrunAdi = "Izgara Köfte", Fiyat = 290m, Kategori = "Ana yemek", Aciklama = "Bulgur pilavı, közlenmiş biber, domates, sumaklı soğan ve lavaş ile ızgara köfte", Durum = "Yayında" },
+                new Menu { UrunAdi = "Karışık Pide", Fiyat = 270m, Kategori = "Ana yemek", Aciklama = "Kıyma, sucuk, kaşar peyniri, domates ve biberle taş fırında pişirilmiş karışık pide", Durum = "Yayında" },
+                new Menu { UrunAdi = "Kuzu Pirzola", Fiyat = 460m, Kategori = "Ana yemek", Aciklama = "Köz ateşinde pişirilmiş kuzu pirzola, bulgur pilavı, közlenmiş biber, domates ve sumaklı soğan ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Kaşarlı Pide", Fiyat = 230m, Kategori = "Ana yemek", Aciklama = "Taş fırında bol erimiş kaşar peyniri, tereyağı ve taze maydanoz ile hazırlanan çıtır pide", Durum = "Yayında" },
+                new Menu { UrunAdi = "Çöp Şiş", Fiyat = 380m, Kategori = "Ana yemek", Aciklama = "Özel marine edilmiş kuzu çöp şiş, bulgur pilavı, lavaş, közlenmiş sebzeler ve sumaklı soğan ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Beyti Sarma", Fiyat = 360m, Kategori = "Ana yemek", Aciklama = "Lavaş ekmeğine sarılı zırh kıyması kebap, özel domates sosu, tereyağı ve süzme yoğurt ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Izgara Tavuk Kanat", Fiyat = 275m, Kategori = "Ana yemek", Aciklama = "Özel sosla marine edilmiş ızgara tavuk kanat, bulgur pilavı, lavaş ve közlenmiş biber ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Patlıcan Kebabı", Fiyat = 390m, Kategori = "Ana yemek", Aciklama = "Közde pişirilmiş patlıcan ve zırh kıyması köfte, lavaş, bulgur pilavı ve közlenmiş domates ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Ciğer Şiş", Fiyat = 340m, Kategori = "Ana yemek", Aciklama = "Köz ateşinde pişirilmiş taze kuzu ciğer şiş, bulgur pilavı, sumaklı soğan ve turşu biber ile", Durum = "Yayında" },
                 new Menu { UrunAdi = "Künefe", Fiyat = 180m, Kategori = "Tatlı", Aciklama = "Hatay peynirli, Antep fıstıklı sıcak künefe", Durum = "Yayında" },
+                new Menu { UrunAdi = "Fıstıklı Baklava", Fiyat = 190m, Kategori = "Tatlı", Aciklama = "İnce açılmış el yapımı yufka ve bol Antep fıstığıyla hazırlanan çıtır baklava", Durum = "Yayında" },
+                new Menu { UrunAdi = "Fırın Sütlaç", Fiyat = 130m, Kategori = "Tatlı", Aciklama = "Güveçte üzeri nar gibi kızarmış, kavrulmuş fındık serpilmiş geleneksel fırın sütlaç", Durum = "Yayında" },
+                new Menu { UrunAdi = "Fıstıklı Kadayıf", Fiyat = 185m, Kategori = "Tatlı", Aciklama = "Bol Antep fıstığı ve kaymak eşliğinde çıtır çıtır tel kadayıf", Durum = "Yayında" },
+                new Menu { UrunAdi = "Katmer", Fiyat = 210m, Kategori = "Tatlı", Aciklama = "İncecik açılmış hamur içinde kaymak ve bol Antep fıstığıyla sıcak Gaziantep katmeri", Durum = "Yayında" },
+                new Menu { UrunAdi = "Şöbiyet", Fiyat = 200m, Kategori = "Tatlı", Aciklama = "Kaymak ve Antep fıstığı dolgulu, çıtır yufkalı geleneksel şöbiyet", Durum = "Yayında" },
+                new Menu { UrunAdi = "Fıstık Sarma", Fiyat = 220m, Kategori = "Tatlı", Aciklama = "Bol öğütülmüş Antep fıstığıyla sarılmış incecik çıtır fıstık sarma", Durum = "Yayında" },
                 new Menu { UrunAdi = "Yayık Ayran", Fiyat = 45m, Kategori = "İçecek", Aciklama = "Bol köpüklü ev yapımı yayık ayran", Durum = "Yayında" },
-                new Menu { UrunAdi = "Şalgam Suyu", Fiyat = 40m, Kategori = "İçecek", Aciklama = "Acılı veya acısız Adana şalgamı", Durum = "Yayında" }
+                new Menu { UrunAdi = "Şalgam Suyu", Fiyat = 40m, Kategori = "İçecek", Aciklama = "Acılı veya acısız Adana şalgamı", Durum = "Yayında" },
+                new Menu { UrunAdi = "Taze Sıkılmış Portakal Suyu", Fiyat = 75m, Kategori = "İçecek", Aciklama = "Günlük taze sıkılmış, soğuk servis edilen portakal suyu", Durum = "Yayında" },
+                new Menu { UrunAdi = "Türk Kahvesi", Fiyat = 65m, Kategori = "İçecek", Aciklama = "Közde pişirilmiş, bol köpüklü, su ve lokum eşliğinde Türk kahvesi", Durum = "Yayında" },
+                new Menu { UrunAdi = "Ev Yapımı Limonata", Fiyat = 70m, Kategori = "İçecek", Aciklama = "Taze limon ve nane yapraklarıyla hazırlanan serinletici ev yapımı limonata", Durum = "Yayında" },
+                new Menu { UrunAdi = "Fanta", Fiyat = 55m, Kategori = "İçecek", Aciklama = "Buz ve taze portakal dilimiyle soğuk servis edilen portakallı gazoz", Durum = "Yayında" },
+                new Menu { UrunAdi = "Soğuk Çay", Fiyat = 55m, Kategori = "İçecek", Aciklama = "Limon dilimi, taze nane ve buzla ferahlatıcı soğuk çay", Durum = "Yayında" },
+                new Menu { UrunAdi = "Gazoz", Fiyat = 55m, Kategori = "İçecek", Aciklama = "Limon ve misket limonu dilimleriyle buz gibi serinletici gazoz", Durum = "Yayında" },
+                new Menu { UrunAdi = "Su", Fiyat = 25m, Kategori = "İçecek", Aciklama = "Cam şişede soğuk servis edilen doğal kaynak suyu", Durum = "Yayında" },
+                new Menu { UrunAdi = "Kola", Fiyat = 55m, Kategori = "İçecek", Aciklama = "Buz ve limon dilimi eşliğinde soğuk servis edilen kola", Durum = "Yayında" }
             );
 
             foreach (var u in context.Menuler.ToList()) {
-                if (u.Kategori == "Çorbalar") {
-                    u.Kategori = "Başlangıç";
+                if (u.Kategori == "Çorbalar" || (u.Kategori == "Başlangıç" && u.UrunAdi != null && u.UrunAdi.Contains("Çorba"))) {
+                    u.Kategori = "Çorba";
                 }
                 else if (u.Kategori == "Ana Yemekler") {
                     u.Kategori = "Ana yemek";

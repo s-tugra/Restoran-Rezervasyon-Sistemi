@@ -40,6 +40,7 @@
                     <div class="col-md-4 mb-3">
                         <select name="kategori" class="form-control" onchange="this.form.submit()">
                             <option value="Tüm kategoriler" @(string.IsNullOrEmpty(seciliKategori) || seciliKategori == "Tüm kategoriler" ? "selected" : "")>Tüm kategoriler</option>
+                            <option value="Çorba" @(seciliKategori == "Çorba" ? "selected" : "")>Çorba</option>
                             <option value="Başlangıç" @(seciliKategori == "Başlangıç" ? "selected" : "")>Başlangıç</option>
                             <option value="Ana yemek" @(seciliKategori == "Ana yemek" ? "selected" : "")>Ana yemek</option>
                             <option value="Tatlı" @(seciliKategori == "Tatlı" ? "selected" : "")>Tatlı</option>
