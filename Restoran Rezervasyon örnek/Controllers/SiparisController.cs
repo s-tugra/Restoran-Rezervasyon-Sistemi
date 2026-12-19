@@ -64,6 +64,9 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
 
                 if (mevcut != null) {
                     mevcut.Adet += adet;
+                    if (mevcut.Adet > 100) {
+                        mevcut.Adet = 100;
+                    }
                 }
                 else {
                     sepet.Add(new SepetKalemi {
@@ -94,6 +97,10 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
                     sepet.Remove(kalem);
                 }
                 else {
+                    if (adet > 100) {
+                        adet = 100;
+                        TempData["SiparisHata"] = "Bir üründen en fazla 100 adet sipariş verilebilir.";
+                    }
                     kalem.Adet = adet;
                 }
                 Session["Sepet"] = sepet;
@@ -132,10 +139,11 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
             int kullaniciId = Convert.ToInt32(Session["KullaniciId"]);
             decimal toplamTutar = 0;
             var detaylar = new List<SiparisDetay>();
+            var kaldirilacaklar = new List<SepetKalemi>();
 
             foreach (var kalem in sepet) {
                 var urun = db.Menuler.Find(kalem.MenuId);
-                if (urun != null) {
+                if (urun != null && urun.Durum == "Yayında") {
                     toplamTutar += urun.Fiyat * kalem.Adet;
                     detaylar.Add(new SiparisDetay {
                         MenuId = urun.Id,
@@ -143,6 +151,18 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
                         BirimFiyat = urun.Fiyat
                     });
                 }
+                else {
+                    kaldirilacaklar.Add(kalem);
+                }
+            }
+
+            if (kaldirilacaklar.Any()) {
+                foreach (var k in kaldirilacaklar) {
+                    sepet.Remove(k);
+                }
+                Session["Sepet"] = sepet;
+                TempData["SiparisHata"] = "Sepetinizdeki yayında olmayan ürünler çıkarıldı. Lütfen sepetinizi kontrol edip tekrar deneyin.";
+                return RedirectToAction("Index");
             }
 
             if (!detaylar.Any()) {

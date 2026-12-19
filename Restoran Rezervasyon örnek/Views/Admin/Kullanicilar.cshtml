@@ -94,7 +94,7 @@
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@k.Id" />
                                                 <button type="submit" class="btn btn-sm btn-outline-danger ms-1"
-                                                        onclick="return confirm('@k.AdSoyad kullanıcısı silinsin mi?');">
+                                                        onclick="return confirm('@HttpUtility.JavaScriptStringEncode(k.AdSoyad) kullanıcısı silinsin mi?');">
                                                     Sil
                                                 </button>
                                             }

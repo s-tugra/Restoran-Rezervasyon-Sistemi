@@ -57,7 +57,7 @@
                                     <td>@r.Tarih.ToString("dd.MM.yyyy") / @r.Saat</td>
                                     <td>@r.KisiSayisi kişi</td>
                                     <td>
-                                        @(r.Masa != null ? "Masa " + r.Masa.MasaNumarasi.ToString("D2") + " (" + r.Masa.Bolum + ")" : "Atanmadı")
+                                        @(r.Masa != null ? "Masa " + r.Masa.MasaNumarasi.ToString("D2") + " (" + r.Masa.Bolum + " - " + r.Masa.Kapasite + " kişilik)" : "Atanmadı")
                                     </td>
                                     <td>@(string.IsNullOrWhiteSpace(r.Not) ? "-" : r.Not)</td>
                                     <td>

@@ -29,6 +29,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             ViewBag.YaklasanRezervasyon = db.Rezervasyonlar
                 .Where(x => x.KullaniciId == kullaniciId && x.Tarih >= bugun && x.Durum != "İptal edildi")
                 .OrderBy(x => x.Tarih)
+                .ThenBy(x => x.Saat)
                 .FirstOrDefault();
 
             ViewBag.SiparisSayisi = db.Siparisler.Count(x => x.KullaniciId == kullaniciId);

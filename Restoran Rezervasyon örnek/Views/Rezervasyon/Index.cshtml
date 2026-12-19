@@ -28,6 +28,11 @@
             @TempData["RezervasyonMesaj"]
         </div>
     }
+    @if (TempData["RezervasyonHata"] != null) {
+        <div class="alert alert-danger">
+            @TempData["RezervasyonHata"]
+        </div>
+    }
 
     <div class="card rezervasyon-list-card">
         <div class="card-body">
@@ -93,7 +98,7 @@
                                     <td>@r.Tarih.ToString("dd.MM.yyyy") / @r.Saat</td>
                                     <td>@r.KisiSayisi</td>
                                     <td>
-                                        @(r.Masa != null ? "Masa " + r.Masa.MasaNumarasi.ToString("D2") : "Atanmadı")
+                                        @(r.Masa != null ? "Masa " + r.Masa.MasaNumarasi.ToString("D2") + " (" + r.Masa.Kapasite + " kişilik)" : "Atanmadı")
                                     </td>
                                     <td>
                                         <span class="reservation-status @durumSinifi">@r.Durum</span>
@@ -110,7 +115,7 @@
                                                     foreach (var m in masalar)
                                                     {
                                                         <option value="@m.Id" @(r.MasaId == m.Id ? "selected" : "")>
-                                                            Masa @m.MasaNumarasi.ToString("D2") (@m.Kapasite kişi)
+                                                            Masa @m.MasaNumarasi.ToString("D2") - @m.Bolum (@m.Kapasite kişi)
                                                         </option>
                                                     }
                                                 }

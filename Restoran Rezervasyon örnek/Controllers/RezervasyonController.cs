@@ -134,6 +134,14 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
             DateTime ertesiGun = secilenGun.AddDays(1);
 
             if (rezervasyon.MasaId.HasValue) {
+                var secilenMasa = db.Masalar.Find(rezervasyon.MasaId.Value);
+                if (secilenMasa == null) {
+                    ModelState.AddModelError("MasaId", "Seçilen masa bulunamadı.");
+                }
+                else if (rezervasyon.KisiSayisi > secilenMasa.Kapasite) {
+                    ModelState.AddModelError("KisiSayisi", "Masa " + secilenMasa.MasaNumarasi.ToString("D2") + " en fazla " + secilenMasa.Kapasite + " kişiliktir. Lütfen daha büyük bir masa seçin.");
+                }
+
                 bool cakismaVar = db.Rezervasyonlar.Any(x =>
                     x.MasaId == rezervasyon.MasaId &&
                     x.Tarih >= secilenGun && x.Tarih < ertesiGun &&
@@ -159,6 +167,9 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
 
                 if (uygunMasa != null) {
                     rezervasyon.MasaId = uygunMasa.Id;
+                }
+                else {
+                    ModelState.AddModelError("", rezervasyon.KisiSayisi + " kişi için bu tarih ve saatte uygun kapasiteli boş masa bulunmamaktadır.");
                 }
             }
 
@@ -188,6 +199,14 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
 
             var rezervasyon = db.Rezervasyonlar.Find(id);
             if (rezervasyon != null) {
+                if (masaId.HasValue) {
+                    var secilenMasa = db.Masalar.Find(masaId.Value);
+                    if (secilenMasa != null && rezervasyon.KisiSayisi > secilenMasa.Kapasite) {
+                        TempData["RezervasyonHata"] = "Masa " + secilenMasa.MasaNumarasi.ToString("D2") + " en fazla " + secilenMasa.Kapasite + " kişiliktir, " + rezervasyon.KisiSayisi + " kişilik rezervasyona atanamaz.";
+                        return RedirectToAction("Index");
+                    }
+                }
+
                 rezervasyon.Durum = durum;
                 rezervasyon.MasaId = masaId;
 

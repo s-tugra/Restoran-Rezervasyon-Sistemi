@@ -91,7 +91,7 @@
                                     foreach (var m in masalar)
                                     {
                                         <option value="@m.Id" @(Model != null && Model.MasaId == m.Id ? "selected" : "")>
-                                            Masa @m.MasaNumarasi.ToString("D2") - @m.Bolum
+                                            Masa @m.MasaNumarasi.ToString("D2") - @m.Bolum (@m.Kapasite kişilik)
                                         </option>
                                     }
                                 }

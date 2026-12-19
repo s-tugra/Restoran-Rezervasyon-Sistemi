@@ -62,20 +62,16 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Masa masa)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Create(Masa masa) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
-            if (db.Masalar.Any(x => x.MasaNumarasi == masa.MasaNumarasi))
-            {
+            if (db.Masalar.Any(x => x.MasaNumarasi == masa.MasaNumarasi)) {
                 ModelState.AddModelError("", "Bu masa numarası zaten kayıtlı.");
             }
 
-            if (ModelState.IsValid)
-            {
+            if (ModelState.IsValid) {
                 db.Masalar.Add(masa);
                 db.SaveChanges();
                 return RedirectToAction("Index");
@@ -108,23 +104,18 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(Masa masa)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Edit(Masa masa) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
-            if (db.Masalar.Any(x => x.MasaNumarasi == masa.MasaNumarasi && x.Id != masa.Id))
-            {
+            if (db.Masalar.Any(x => x.MasaNumarasi == masa.MasaNumarasi && x.Id != masa.Id)) {
                 ModelState.AddModelError("", "Bu masa numarası başka bir masada kayıtlı.");
             }
 
-            if (ModelState.IsValid)
-            {
+            if (ModelState.IsValid) {
                 var mevcutMasa = db.Masalar.Find(masa.Id);
-                if (mevcutMasa == null)
-                {
+                if (mevcutMasa == null) {
                     return HttpNotFound();
                 }
 
