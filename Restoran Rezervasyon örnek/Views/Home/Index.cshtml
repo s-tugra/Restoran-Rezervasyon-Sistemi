@@ -5,6 +5,69 @@
     var oneCikanlar = Model != null && Model.Count > 1 ? Model.Skip(1).Take(3).ToList() : new List<Restoran_Rezervasyon_örnek.Models.Menu>();
 }
 
+@section styles {
+    <style>
+        .home-page .featured-dish-art {
+            height: 210px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-page .featured-dish-art.has-photo {
+            display: block;
+            padding: 0;
+        }
+
+        .home-page .featured-dish-art.has-photo > span {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            background-color: rgba(60, 35, 25, 0.78);
+            border-radius: 14px;
+            color: #fffaf5;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 5px 11px;
+        }
+
+        .home-page .featured-dish-photo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            z-index: 1;
+        }
+
+        .home-page .featured-dish-art-link {
+            display: block;
+            text-decoration: none;
+        }
+
+        .home-page .featured-preview-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .home-page .featured-preview-card .featured-dish-info {
+            align-items: flex-start;
+            flex: 1;
+            gap: 12px;
+        }
+
+        .home-page .featured-dish-info strong {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+    </style>
+}
+
 <div class="home-page">
     <section class="home-hero">
         <div class="row">
@@ -29,9 +92,14 @@
 
             <div class="col-md-5">
                 <div class="featured-dish">
-                    <div class="featured-dish-art">
+                    <div class="featured-dish-art @(gununOnerisi != null && !string.IsNullOrWhiteSpace(gununOnerisi.ResimYolu) ? "has-photo" : "")">
                         <span>GÜNÜN ÖNERİSİ</span>
-                        <div class="featured-plate"></div>
+                        @if (gununOnerisi != null && !string.IsNullOrWhiteSpace(gununOnerisi.ResimYolu)) {
+                            <img src="@Url.Content(gununOnerisi.ResimYolu)" alt="@gununOnerisi.UrunAdi" class="featured-dish-photo" />
+                        }
+                        else {
+                            <div class="featured-plate"></div>
+                        }
                     </div>
                     <div class="featured-dish-info">
                         @if (gununOnerisi != null) {
@@ -65,18 +133,33 @@
             <p>Menümüzden birkaç sevilen seçenek.</p>
         </div>
 
-        <div class="row">
+        <div class="row g-3">
             @foreach (var urun in oneCikanlar) {
-                <div class="col-md-4">
-                    <article class="menu-card">
-                        <span class="menu-category">@urun.Kategori</span>
-                        <h3>
-                            <a href="@Url.Action("Details", "Menu", new { id = urun.Id })" class="home-menu-link">
-                                @urun.UrunAdi
-                            </a>
-                        </h3>
-                        <p>@urun.Aciklama</p>
-                        <strong class="menu-price">₺@urun.Fiyat.ToString("0.##")</strong>
+                bool resimVar = !string.IsNullOrWhiteSpace(urun.ResimYolu);
+                <div class="col-md-4 mb-3">
+                    <article class="featured-dish featured-preview-card">
+                        <a href="@Url.Action("Details", "Menu", new { id = urun.Id })" class="featured-dish-art-link">
+                            <div class="featured-dish-art @(resimVar ? "has-photo" : "")">
+                                <span>@urun.Kategori.ToUpper()</span>
+                                @if (resimVar) {
+                                    <img src="@Url.Content(urun.ResimYolu)" alt="@urun.UrunAdi" class="featured-dish-photo" loading="lazy" />
+                                }
+                                else {
+                                    <div class="featured-plate"></div>
+                                }
+                            </div>
+                        </a>
+                        <div class="featured-dish-info">
+                            <div>
+                                <h3>
+                                    <a href="@Url.Action("Details", "Menu", new { id = urun.Id })" class="home-menu-link">
+                                        @urun.UrunAdi
+                                    </a>
+                                </h3>
+                                <p>@urun.Aciklama</p>
+                            </div>
+                            <strong>₺@urun.Fiyat.ToString("0.##")</strong>
+                        </div>
                     </article>
                 </div>
             }
