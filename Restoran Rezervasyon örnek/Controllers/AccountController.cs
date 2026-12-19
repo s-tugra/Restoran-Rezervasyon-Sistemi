@@ -6,7 +6,7 @@ using System.Web.Mvc;
 using Restoran_Rezervasyon_örnek.Models;
 
 namespace Restoran_Rezervasyon_örnek.Controllers  {
-    public class AccountController : Controller {
+    public class AccountController : Controller  {
         private AppDbContext db = new AppDbContext();
 
         private string SifreHashle(string sifre) {
