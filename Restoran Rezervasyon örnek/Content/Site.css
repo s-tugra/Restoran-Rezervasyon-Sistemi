@@ -1,6 +1,5 @@
 ﻿/* Set padding to keep content from hitting the edges */
 .body-content {
-    background-color:aqua
     margin-top: 15px;
     padding-left: 15px;
     padding-right: 15px;
@@ -130,6 +129,15 @@ body {
 
     .nav-account-icon {
         flex-shrink: 0;
+    }
+
+    .nav-logout-form {
+        display: inline;
+        margin: 0;
+    }
+
+    .nav-logout-btn {
+        cursor: pointer;
     }
 .home-page {
     max-width: 1180px;

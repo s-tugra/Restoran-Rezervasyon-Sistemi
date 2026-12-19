@@ -92,20 +92,40 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Tarih</th>
+                                        <th>Ürünler</th>
                                         <th>Masa</th>
                                         <th>Toplam</th>
                                         <th>Durum</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach (var s in gecmisSiparisler)
-                                    {
+                                    @foreach (var s in gecmisSiparisler) {
+                                        string rozetSinifi = "bg-secondary";
+                                        if (s.Durum == "Tamamlandı") {
+                                            rozetSinifi = "bg-success";
+                                        }
+                                        else if (s.Durum == "Hazırlanıyor") {
+                                            rozetSinifi = "bg-warning text-dark";
+                                        }
+                                        else if (s.Durum == "İptal edildi") {
+                                            rozetSinifi = "bg-danger";
+                                        }
                                         <tr>
                                             <td>#@s.Id</td>
                                             <td>@s.SiparisTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                                            <td>
+                                                @if (s.SiparisDetaylari != null && s.SiparisDetaylari.Any()) {
+                                                    <small class="text-muted">
+                                                        @string.Join(", ", s.SiparisDetaylari.Select(d => (d.Menu != null ? d.Menu.UrunAdi : "Ürün") + " x" + d.Adet))
+                                                    </small>
+                                                }
+                                                else {
+                                                    <small class="text-muted">-</small>
+                                                }
+                                            </td>
                                             <td>@(s.Masa != null ? "Masa " + s.Masa.MasaNumarasi.ToString("D2") : "Gel-Al")</td>
                                             <td>₺@s.ToplamTutar.ToString("0.##")</td>
-                                            <td><span class="badge bg-secondary">@s.Durum</span></td>
+                                            <td><span class="badge @rozetSinifi">@s.Durum</span></td>
                                         </tr>
                                     }
                                 </tbody>

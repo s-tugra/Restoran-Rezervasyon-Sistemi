@@ -1,5 +1,8 @@
-﻿@{
+﻿@model List<Restoran_Rezervasyon_örnek.Models.Menu>
+@{
     ViewBag.Title = "Ana Sayfa";
+    var gununOnerisi = Model != null && Model.Count > 0 ? Model[0] : null;
+    var oneCikanlar = Model != null && Model.Count > 1 ? Model.Skip(1).Take(3).ToList() : new List<Restoran_Rezervasyon_örnek.Models.Menu>();
 }
 
 <div class="home-page">
@@ -14,12 +17,10 @@
                 </p>
 
                 <div class="home-actions">
-                    @if (Session["KullaniciId"] != null)
-                    {
+                    @if (Session["KullaniciId"] != null) {
                         @Html.ActionLink("Masa ayırt", "Create", "Rezervasyon", null, new { @class = "btn btn-primary" })
                     }
-                    else
-                    {
+                    else {
                         @Html.ActionLink("Masa ayırt", "Login", "Account", null, new { @class = "btn btn-primary" })
                     }
                     @Html.ActionLink("Menüye göz at", "Index", "Menu", null, new { @class = "home-menu-link" })
@@ -33,11 +34,24 @@
                         <div class="featured-plate"></div>
                     </div>
                     <div class="featured-dish-info">
-                        <div>
-                            <h3>Fırın makarna</h3>
-                            <p>Günün mutfağından sıcak bir öneri</p>
-                        </div>
-                        <strong>₺245</strong>
+                        @if (gununOnerisi != null) {
+                            <div>
+                                <h3>
+                                    <a href="@Url.Action("Details", "Menu", new { id = gununOnerisi.Id })" class="home-menu-link">
+                                        @gununOnerisi.UrunAdi
+                                    </a>
+                                </h3>
+                                <p>@gununOnerisi.Aciklama</p>
+                            </div>
+                            <strong>₺@gununOnerisi.Fiyat.ToString("0.##")</strong>
+                        }
+                        else {
+                            <div>
+                                <h3>Günün Menüsü</h3>
+                                <p>Günlük taze hazırlanan lezzetler</p>
+                            </div>
+                            <strong>Menü</strong>
+                        }
                     </div>
                 </div>
             </div>
@@ -52,32 +66,20 @@
         </div>
 
         <div class="row">
-            <div class="col-md-4">
-                <article class="menu-card">
-                    <span class="menu-category">Ana yemek</span>
-                    <h3>Ev yapımı mantı</h3>
-                    <p>Yoğurt ve tereyağlı sosla servis edilir.</p>
-                    <strong class="menu-price">₺260</strong>
-                </article>
-            </div>
-
-            <div class="col-md-4">
-                <article class="menu-card">
-                    <span class="menu-category">Izgara</span>
-                    <h3>Izgara tavuk</h3>
-                    <p>Mevsim garnitürü ve pilav ile sunulur.</p>
-                    <strong class="menu-price">₺320</strong>
-                </article>
-            </div>
-
-            <div class="col-md-4">
-                <article class="menu-card">
-                    <span class="menu-category">Tatlı</span>
-                    <h3>Fırın sütlaç</h3>
-                    <p>Günün tatlısı, fırından yeni çıkmış.</p>
-                    <strong class="menu-price">₺145</strong>
-                </article>
-            </div>
+            @foreach (var urun in oneCikanlar) {
+                <div class="col-md-4">
+                    <article class="menu-card">
+                        <span class="menu-category">@urun.Kategori</span>
+                        <h3>
+                            <a href="@Url.Action("Details", "Menu", new { id = urun.Id })" class="home-menu-link">
+                                @urun.UrunAdi
+                            </a>
+                        </h3>
+                        <p>@urun.Aciklama</p>
+                        <strong class="menu-price">₺@urun.Fiyat.ToString("0.##")</strong>
+                    </article>
+                </div>
+            }
         </div>
     </section>
 
@@ -87,12 +89,10 @@
             <h2>Sevdiklerinle aynı masada buluş.</h2>
             <p>Tarih ve kişi sayısını seçerek rezervasyon oluştur.</p>
         </div>
-        @if (Session["KullaniciId"] != null)
-        {
+        @if (Session["KullaniciId"] != null) {
             @Html.ActionLink("Rezervasyon oluştur", "Create", "Rezervasyon", null, new { @class = "btn btn-primary" })
         }
-        else
-        {
+        else {
             @Html.ActionLink("Rezervasyon oluştur", "Login", "Account", null, new { @class = "btn btn-primary" })
         }
     </section>

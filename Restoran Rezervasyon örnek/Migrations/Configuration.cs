@@ -57,16 +57,30 @@
                 context.Masalar.RemoveRange(vipMasalar);
             }
 
-            // 3. Menü Ürünleri
             context.Menuler.AddOrUpdate(
                 u => u.UrunAdi,
-                new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Çorbalar", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Yayında" },
-                new Menu { UrunAdi = "Adana Kebap", Fiyat = 320m, Kategori = "Ana Yemekler", Aciklama = "Zırh kıyması, közlenmiş biber, domates ve sumaklı soğan ile", Durum = "Yayında" },
-                new Menu { UrunAdi = "Izgara Tavuk Şiş", Fiyat = 260m, Kategori = "Ana Yemekler", Aciklama = "Özel marine edilmiş tavuk şiş, pilav ve mevsim salata ile", Durum = "Yayında" },
-                new Menu { UrunAdi = "Künefe", Fiyat = 180m, Kategori = "Tatlılar", Aciklama = "Hatay peynirli, Antep fıstıklı sıcak künefe", Durum = "Yayında" },
-                new Menu { UrunAdi = "Yayık Ayran", Fiyat = 45m, Kategori = "İçecekler", Aciklama = "Bol köpüklü ev yapımı yayık ayran", Durum = "Yayında" },
-                new Menu { UrunAdi = "Şalgam Suyu", Fiyat = 40m, Kategori = "İçecekler", Aciklama = "Acılı veya acısız Adana şalgamı", Durum = "Yayında" }
+                new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Başlangıç", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Yayında" },
+                new Menu { UrunAdi = "Adana Kebap", Fiyat = 320m, Kategori = "Ana yemek", Aciklama = "Zırh kıyması, közlenmiş biber, domates ve sumaklı soğan ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Izgara Tavuk Şiş", Fiyat = 260m, Kategori = "Ana yemek", Aciklama = "Özel marine edilmiş tavuk şiş, pilav ve mevsim salata ile", Durum = "Yayında" },
+                new Menu { UrunAdi = "Künefe", Fiyat = 180m, Kategori = "Tatlı", Aciklama = "Hatay peynirli, Antep fıstıklı sıcak künefe", Durum = "Yayında" },
+                new Menu { UrunAdi = "Yayık Ayran", Fiyat = 45m, Kategori = "İçecek", Aciklama = "Bol köpüklü ev yapımı yayık ayran", Durum = "Yayında" },
+                new Menu { UrunAdi = "Şalgam Suyu", Fiyat = 40m, Kategori = "İçecek", Aciklama = "Acılı veya acısız Adana şalgamı", Durum = "Yayında" }
             );
+
+            foreach (var u in context.Menuler.ToList()) {
+                if (u.Kategori == "Çorbalar") {
+                    u.Kategori = "Başlangıç";
+                }
+                else if (u.Kategori == "Ana Yemekler") {
+                    u.Kategori = "Ana yemek";
+                }
+                else if (u.Kategori == "Tatlılar") {
+                    u.Kategori = "Tatlı";
+                }
+                else if (u.Kategori == "İçecekler") {
+                    u.Kategori = "İçecek";
+                }
+            }
 
             // İlişkili tablolar için önce üstteki kayıtların ID'lerini oluştur
             context.SaveChanges();

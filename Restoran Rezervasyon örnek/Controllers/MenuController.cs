@@ -2,48 +2,75 @@
 using System.Web.Mvc;
 using Restoran_Rezervasyon_örnek.Models;
 
-namespace Restoran_Rezervasyon_örnek.Controllers
-{
-    public class MenuController : Controller
-    {
+namespace Restoran_Rezervasyon_örnek.Controllers {
+    public class MenuController : Controller {
         private AppDbContext db = new AppDbContext();
 
-        private bool AdminMi()
-        {
+        private bool AdminMi() {
             return Session["Rol"] != null && Session["Rol"].ToString() == "Admin";
         }
 
         [HttpGet]
-        public ActionResult Index()
-        {
-            var yayindakiUrunler = db.Menuler
-                .Where(x => x.Durum == "Yayında")
-                .OrderBy(x => x.Kategori)
-                .ThenBy(x => x.UrunAdi)
-                .ToList();
+        public ActionResult Index(string sirala) {
+            var sorgu = db.Menuler.Where(x => x.Durum == "Yayında");
 
-            return View(yayindakiUrunler);
+            if (sirala == "artan") {
+                sorgu = sorgu.OrderBy(x => x.Fiyat);
+            }
+            else if (sirala == "azalan") {
+                sorgu = sorgu.OrderByDescending(x => x.Fiyat);
+            }
+            else {
+                sorgu = sorgu.OrderBy(x => x.Kategori).ThenBy(x => x.Id);
+            }
+
+            ViewBag.Sirala = sirala;
+            return View(sorgu.ToList());
         }
 
         [HttpGet]
-        public ActionResult Yonetim(string arama, string kategori)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Details(int? id) {
+            if (id == null) {
+                return RedirectToAction("Index");
+            }
+
+            var urun = db.Menuler.Find(id);
+            if (urun == null || urun.Durum != "Yayında") {
+                return HttpNotFound();
+            }
+
+            return View(urun);
+        }
+
+        [HttpGet]
+        public ActionResult Yonetim(string arama, string kategori) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
             var sorgu = db.Menuler.AsQueryable();
 
-            if (!string.IsNullOrWhiteSpace(arama))
-            {
+            if (!string.IsNullOrWhiteSpace(arama)) {
                 string aranan = arama.Trim();
                 sorgu = sorgu.Where(x => x.UrunAdi.Contains(aranan));
             }
 
-            if (!string.IsNullOrWhiteSpace(kategori) && kategori != "Tüm kategoriler")
-            {
-                sorgu = sorgu.Where(x => x.Kategori == kategori);
+            if (!string.IsNullOrWhiteSpace(kategori) && kategori != "Tüm kategoriler") {
+                if (kategori == "Başlangıç") {
+                    sorgu = sorgu.Where(x => x.Kategori == "Başlangıç" || x.Kategori == "Çorbalar");
+                }
+                else if (kategori == "Ana yemek") {
+                    sorgu = sorgu.Where(x => x.Kategori == "Ana yemek" || x.Kategori == "Ana Yemekler");
+                }
+                else if (kategori == "Tatlı") {
+                    sorgu = sorgu.Where(x => x.Kategori == "Tatlı" || x.Kategori == "Tatlılar");
+                }
+                else if (kategori == "İçecek") {
+                    sorgu = sorgu.Where(x => x.Kategori == "İçecek" || x.Kategori == "İçecekler");
+                }
+                else {
+                    sorgu = sorgu.Where(x => x.Kategori == kategori);
+                }
             }
 
             ViewBag.Arama = arama;
@@ -54,10 +81,8 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpGet]
-        public ActionResult Create()
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Create() {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
@@ -66,15 +91,12 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Menu menu)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Create(Menu menu) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
-            if (ModelState.IsValid)
-            {
+            if (ModelState.IsValid) {
                 db.Menuler.Add(menu);
                 db.SaveChanges();
                 return RedirectToAction("Yonetim");
@@ -84,21 +106,17 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpGet]
-        public ActionResult Edit(int? id)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Edit(int? id) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
-            if (id == null)
-            {
+            if (id == null) {
                 return RedirectToAction("Yonetim");
             }
 
             var urun = db.Menuler.Find(id);
-            if (urun == null)
-            {
+            if (urun == null) {
                 return HttpNotFound();
             }
 
@@ -107,18 +125,14 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(Menu menu)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Edit(Menu menu) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
-            if (ModelState.IsValid)
-            {
+            if (ModelState.IsValid) {
                 var mevcutUrun = db.Menuler.Find(menu.Id);
-                if (mevcutUrun == null)
-                {
+                if (mevcutUrun == null) {
                     return HttpNotFound();
                 }
 
@@ -136,21 +150,17 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpGet]
-        public ActionResult Delete(int? id)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Delete(int? id) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
-            if (id == null)
-            {
+            if (id == null) {
                 return RedirectToAction("Yonetim");
             }
 
             var urun = db.Menuler.Find(id);
-            if (urun == null)
-            {
+            if (urun == null) {
                 return HttpNotFound();
             }
 
@@ -159,24 +169,19 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult DeleteConfirmed(int id) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
             var urun = db.Menuler.Find(id);
-            if (urun != null)
-            {
+            if (urun != null) {
                 bool siparisteVarMi = db.SiparisDetaylari.Any(x => x.MenuId == id);
-                if (siparisteVarMi)
-                {
+                if (siparisteVarMi) {
                     urun.Durum = "Yayında değil";
                     TempData["MenuMesaj"] = "Bu ürün geçmiş siparişlerde bulunduğu için silinemedi, 'Yayında değil' durumuna alındı.";
                 }
-                else
-                {
+                else {
                     db.Menuler.Remove(urun);
                     TempData["MenuMesaj"] = "Ürün menüden silindi.";
                 }
@@ -187,10 +192,8 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             return RedirectToAction("Yonetim");
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing)
-            {
+        protected override void Dispose(bool disposing) {
+            if (disposing) {
                 db.Dispose();
             }
             base.Dispose(disposing);

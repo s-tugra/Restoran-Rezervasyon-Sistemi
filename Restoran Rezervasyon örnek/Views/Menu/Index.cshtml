@@ -2,6 +2,7 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Menü";
+    string seciliSirala = ViewBag.Sirala as string;
 }
 @section scripts {
     <script src="@Url.Content("~/Scripts/Menu.js")"></script>
@@ -20,74 +21,74 @@
         </p>
     </div>
 
-    @if (TempData["SepetMesaj"] != null)
-    {
+    @if (TempData["SepetMesaj"] != null) {
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             @TempData["SepetMesaj"]
             <a href="@Url.Action("Index", "Siparis")" class="alert-link ms-2">Sepete git</a>
         </div>
     }
 
-    <div class="menu-category-pills" role="group" aria-label="Menü kategorileri">
-        <button type="button" class="menu-category-pill active"
-                data-filter="all" aria-pressed="true">
-            Tümü
-        </button>
-        <button type="button" class="menu-category-pill"
-                data-filter="baslangic" aria-pressed="false">
-            Başlangıç
-        </button>
-        <button type="button" class="menu-category-pill"
-                data-filter="anayemek" aria-pressed="false">
-            Ana yemek
-        </button>
-        <button type="button" class="menu-category-pill"
-                data-filter="tatli" aria-pressed="false">
-            Tatlı
-        </button>
-        <button type="button" class="menu-category-pill"
-                data-filter="icecek" aria-pressed="false">
-            İçecek
-        </button>
-    </div> <br />
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="menu-category-pills" role="group" aria-label="Menü kategorileri">
+            <button type="button" class="menu-category-pill active"
+                    data-filter="all" aria-pressed="true">
+                Tümü
+            </button>
+            <button type="button" class="menu-category-pill"
+                    data-filter="baslangic" aria-pressed="false">
+                Başlangıç
+            </button>
+            <button type="button" class="menu-category-pill"
+                    data-filter="anayemek" aria-pressed="false">
+                Ana yemek
+            </button>
+            <button type="button" class="menu-category-pill"
+                    data-filter="tatli" aria-pressed="false">
+                Tatlı
+            </button>
+            <button type="button" class="menu-category-pill"
+                    data-filter="icecek" aria-pressed="false">
+                İçecek
+            </button>
+        </div>
+
+        @using (Html.BeginForm("Index", "Menu", FormMethod.Get)) {
+            <select name="sirala" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="" @(string.IsNullOrEmpty(seciliSirala) ? "selected" : "")>Sıralama: Varsayılan</option>
+                <option value="artan" @(seciliSirala == "artan" ? "selected" : "")>Fiyat: Düşükten Yükseğe</option>
+                <option value="azalan" @(seciliSirala == "azalan" ? "selected" : "")>Fiyat: Yüksekten Düşüğe</option>
+            </select>
+        }
+    </div>
 
     <div class="row">
-        @if (Model != null && Model.Any())
-        {
-            foreach (var urun in Model)
-            {
+        @if (Model != null && Model.Any()) {
+            foreach (var urun in Model) {
                 string kategoriKodu = "anayemek";
                 string gorselSinifi = "visual-grill";
                 string adKucuk = (urun.UrunAdi ?? "").ToLowerInvariant();
 
-                if (urun.Kategori == "Başlangıç")
-                {
+                if (urun.Kategori == "Başlangıç" || urun.Kategori == "Çorbalar") {
                     kategoriKodu = "baslangic";
                     gorselSinifi = "visual-soup";
                 }
-                else if (urun.Kategori == "Ana yemek")
-                {
+                else if (urun.Kategori == "Ana yemek" || urun.Kategori == "Ana Yemekler") {
                     kategoriKodu = "anayemek";
-                    if (adKucuk.Contains("mantı") || adKucuk.Contains("manti"))
-                    {
+                    if (adKucuk.Contains("mantı") || adKucuk.Contains("manti")) {
                         gorselSinifi = "visual-manti";
                     }
-                    else if (adKucuk.Contains("makarna"))
-                    {
+                    else if (adKucuk.Contains("makarna")) {
                         gorselSinifi = "visual-pasta";
                     }
-                    else
-                    {
+                    else {
                         gorselSinifi = "visual-grill";
                     }
                 }
-                else if (urun.Kategori == "Tatlı")
-                {
+                else if (urun.Kategori == "Tatlı" || urun.Kategori == "Tatlılar") {
                     kategoriKodu = "tatli";
                     gorselSinifi = "visual-dessert";
                 }
-                else if (urun.Kategori == "İçecek")
-                {
+                else if (urun.Kategori == "İçecek" || urun.Kategori == "İçecekler") {
                     kategoriKodu = "icecek";
                     gorselSinifi = "visual-drink";
                 }
@@ -102,22 +103,23 @@
                             <p>@urun.Aciklama</p>
                             <div class="menu-item-footer">
                                 <strong>₺@urun.Fiyat.ToString("0.##")</strong>
-                                @using (Html.BeginForm("SepeteEkle", "Siparis", FormMethod.Post, new { style = "display:inline;" }))
-                                {
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="menuId" value="@urun.Id" />
-                                    <button type="submit" class="btn btn-primary btn-sm">
-                                        Siparişe ekle
-                                    </button>
-                                }
+                                <div class="d-flex gap-1">
+                                    @Html.ActionLink("Detay", "Details", "Menu", new { id = urun.Id }, new { @class = "btn btn-outline-secondary btn-sm" })
+                                    @using (Html.BeginForm("SepeteEkle", "Siparis", FormMethod.Post, new { style = "display:inline;" })) {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="menuId" value="@urun.Id" />
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            Siparişe ekle
+                                        </button>
+                                    }
+                                </div>
                             </div>
                         </div>
                     </article>
                 </div>
             }
         }
-        else
-        {
+        else {
             <div class="col-12">
                 <p class="text-muted">Menüde henüz yayında ürün bulunmuyor.</p>
             </div>
