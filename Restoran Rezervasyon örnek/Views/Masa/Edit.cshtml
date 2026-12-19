@@ -31,6 +31,7 @@
                 <div class="mb-3">
                     <label class="form-label">Bölüm</label>
                     <select name="Bolum" class="form-select" required>
+                        <option value="İç Mekan" @(Model.Bolum == "İç Mekan" ? "selected" : "")>İç Mekan</option>
                         <option value="Salon" @(Model.Bolum == "Salon" ? "selected" : "")>Salon</option>
                         <option value="Bahçe" @(Model.Bolum == "Bahçe" ? "selected" : "")>Bahçe</option>
                         <option value="Teras" @(Model.Bolum == "Teras" ? "selected" : "")>Teras</option>

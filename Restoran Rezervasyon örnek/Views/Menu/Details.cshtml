@@ -1,0 +1,72 @@
+﻿@model Restoran_Rezervasyon_örnek.Models.Menu
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Model.UrunAdi;
+    string gorselSinifi = "visual-grill";
+    string adKucuk = (Model.UrunAdi ?? "").ToLowerInvariant();
+
+    if (Model.Kategori == "Başlangıç" || Model.Kategori == "Çorbalar") {
+        gorselSinifi = "visual-soup";
+    }
+    else if (Model.Kategori == "Ana yemek" || Model.Kategori == "Ana Yemekler") {
+        if (adKucuk.Contains("mantı") || adKucuk.Contains("manti")) {
+            gorselSinifi = "visual-manti";
+        }
+        else if (adKucuk.Contains("makarna")) {
+            gorselSinifi = "visual-pasta";
+        }
+        else {
+            gorselSinifi = "visual-grill";
+        }
+    }
+    else if (Model.Kategori == "Tatlı" || Model.Kategori == "Tatlılar") {
+        gorselSinifi = "visual-dessert";
+    }
+    else if (Model.Kategori == "İçecek" || Model.Kategori == "İçecekler") {
+        gorselSinifi = "visual-drink";
+    }
+}
+
+@section styles {
+    <link href="@Url.Content("~/Content/Menu.css")" rel="stylesheet" />
+}
+
+<div class="menu-page">
+    <div class="mb-3">
+        <a href="@Url.Action("Index", "Menu")" class="home-menu-link">← Menüye dön</a>
+    </div>
+
+    <div class="card shadow-sm overflow-hidden">
+        <div class="row g-0">
+            <div class="col-md-5">
+                <div class="menu-item-visual @gorselSinifi h-100" style="min-height: 240px;">
+                    <span>@Model.Kategori</span>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="card-body p-4 d-flex flex-column justify-content-between h-100">
+                    <div>
+                        <p class="home-eyebrow mb-1">@Model.Kategori.ToUpper()</p>
+                        <h1 class="h2 mb-2" style="color:#503128;">@Model.UrunAdi</h1>
+                        <p class="h4 mb-3" style="color:#8b3f32;">₺@Model.Fiyat.ToString("0.##")</p>
+                        <p class="text-muted">
+                            @(string.IsNullOrWhiteSpace(Model.Aciklama) ? "Günlük taze olarak mutfağımızda hazırlanır." : Model.Aciklama)
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-top mt-4">
+                        @using (Html.BeginForm("SepeteEkle", "Siparis", FormMethod.Post, new { @class = "d-flex flex-wrap align-items-center gap-2" })) {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="menuId" value="@Model.Id" />
+                            <label for="adet" class="form-label mb-0 small text-muted">Adet:</label>
+                            <input id="adet" type="number" name="adet" value="1" min="1" max="20" class="form-control" style="width: 90px;" />
+                            <button type="submit" class="btn btn-primary">
+                                Sepete ekle
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

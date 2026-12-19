@@ -1,0 +1,93 @@
+﻿@model IEnumerable<Restoran_Rezervasyon_örnek.Models.Rezervasyon>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Rezervasyonlarım";
+}
+
+@section styles {
+    <link href="@Url.Content("~/Content/RezervasyonYonetim.css")" rel="stylesheet" />
+}
+
+<div class="rezervasyon-admin-page">
+    <div class="rezervasyon-admin-heading">
+        <div>
+            <p class="home-eyebrow">HESABIM / REZERVASYONLARIM</p>
+            <h1>Rezervasyonlarım</h1>
+            <p class="text-muted">Oluşturduğun rezervasyonları ve güncel onay durumlarını buradan takip edebilirsin.</p>
+        </div>
+
+        @Html.ActionLink("Yeni rezervasyon", "Create", "Rezervasyon", null,
+            new { @class = "btn btn-primary" })
+    </div>
+
+    @if (TempData["RezervasyonMesaj"] != null) {
+        <div class="alert alert-success">
+            @TempData["RezervasyonMesaj"]
+        </div>
+    }
+
+    <div class="card rezervasyon-list-card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tarih / Saat</th>
+                            <th>Kişi</th>
+                            <th>Masa</th>
+                            <th>Not</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any()) {
+                            foreach (var r in Model) {
+                                string durumSinifi = "status-pending";
+                                if (r.Durum == "Onaylandı") {
+                                    durumSinifi = "status-confirmed";
+                                }
+                                else if (r.Durum == "İptal edildi") {
+                                    durumSinifi = "status-cancelled";
+                                }
+
+                                <tr>
+                                    <td>RZV-@r.Id.ToString("D3")</td>
+                                    <td>@r.Tarih.ToString("dd.MM.yyyy") / @r.Saat</td>
+                                    <td>@r.KisiSayisi kişi</td>
+                                    <td>
+                                        @(r.Masa != null ? "Masa " + r.Masa.MasaNumarasi.ToString("D2") + " (" + r.Masa.Bolum + ")" : "Atanmadı")
+                                    </td>
+                                    <td>@(string.IsNullOrWhiteSpace(r.Not) ? "-" : r.Not)</td>
+                                    <td>
+                                        <span class="reservation-status @durumSinifi">@r.Durum</span>
+                                    </td>
+                                    <td>
+                                        @if (r.Durum == "Bekliyor" || r.Durum == "Beklemede") {
+                                            using (Html.BeginForm("IptalEt", "Rezervasyon", new { id = r.Id }, FormMethod.Post, new { style = "display:inline;" })) {
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('Bu rezervasyonu iptal etmek istiyor musunuz?');">
+                                                    İptal et
+                                                </button>
+                                            }
+                                        }
+                                        else {
+                                            <span class="text-muted small">-</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">Henüz oluşturulmuş rezervasyonunuz bulunmuyor.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

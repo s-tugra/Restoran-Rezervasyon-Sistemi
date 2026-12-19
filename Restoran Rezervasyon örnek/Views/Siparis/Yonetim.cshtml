@@ -1,7 +1,8 @@
-﻿@model IEnumerable<Restoran_Rezervasyon_örnek.Models.Siparis>
+﻿@model Restoran_Rezervasyon_örnek.ViewModels.SiparisIstatistikViewModel
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Sipariş Yönetimi";
+    string seciliDurum = Model != null ? Model.SeciliDurum : null;
 }
 
 <div class="container py-4">
@@ -11,8 +12,7 @@
         <p class="text-muted">Restoran siparişlerinin durumunu ve hesap tutarlarını görüntüle.</p>
     </div>
 
-    @if (TempData["SiparisYonetimMesaj"] != null)
-    {
+    @if (TempData["SiparisYonetimMesaj"] != null) {
         var mesaj = TempData["SiparisYonetimMesaj"].ToString();
         var alertSinifi = (TempData["SiparisYonetimMesajTipi"] as string)
             ?? (mesaj.Contains("'İptal edildi'") ? "alert-danger" : "alert-success");
@@ -20,29 +20,38 @@
     }
 
     <div class="row g-3 mb-4">
-        <div class="col-md-4">
+        <div class="col-md-3 col-6">
             <div class="card shadow-sm">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Bekleyen</p>
-                    <h3>@ViewBag.BekleyenSayisi sipariş</h3>
+                    <p class="text-muted mb-1">Toplam</p>
+                    <h3>@Model.ToplamSiparis sipariş</h3>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-3 col-6">
             <div class="card shadow-sm">
                 <div class="card-body">
                     <p class="text-muted mb-1">Hazırlanıyor</p>
-                    <h3>@ViewBag.HazirlaniyorSayisi sipariş</h3>
+                    <h3>@Model.HazirlaniyorSayisi sipariş</h3>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-3 col-6">
             <div class="card shadow-sm">
                 <div class="card-body">
                     <p class="text-muted mb-1">Tamamlandı</p>
-                    <h3>@ViewBag.TamamlandiSayisi sipariş</h3>
+                    <h3>@Model.TamamlandiSayisi sipariş</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">İptal edildi</p>
+                    <h3>@Model.IptalSayisi sipariş</h3>
                 </div>
             </div>
         </div>
@@ -51,6 +60,26 @@
     <div class="card shadow-sm">
         <div class="card-body">
             <h2 class="h4 mb-3">Siparişler</h2>
+
+            @using (Html.BeginForm("Yonetim", "Siparis", FormMethod.Get)) {
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2">
+                        <input type="search" name="arama" value="@Model.Arama" class="form-control"
+                               placeholder="Müşteri adı veya sipariş no ara" />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <select name="durum" class="form-select" onchange="this.form.submit()">
+                            <option value="Tüm durumlar" @(string.IsNullOrEmpty(seciliDurum) || seciliDurum == "Tüm durumlar" ? "selected" : "")>Tüm durumlar</option>
+                            <option value="Hazırlanıyor" @(seciliDurum == "Hazırlanıyor" ? "selected" : "")>Hazırlanıyor</option>
+                            <option value="Tamamlandı" @(seciliDurum == "Tamamlandı" ? "selected" : "")>Tamamlandı</option>
+                            <option value="İptal edildi" @(seciliDurum == "İptal edildi" ? "selected" : "")>İptal edildi</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-2">
+                        <button type="submit" class="btn btn-outline-secondary w-100">Filtrele</button>
+                    </div>
+                </div>
+            }
 
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
@@ -65,38 +94,27 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if (Model != null && Model.Any())
-                        {
-                            foreach (var siparis in Model)
-                            {
-                                int urunSayisi = siparis.SiparisDetaylari != null ? siparis.SiparisDetaylari.Sum(d => d.Adet) : 0;
+                        @if (Model.Siparisler != null && Model.Siparisler.Any()) {
+                            foreach (var siparis in Model.Siparisler) {
                                 <tr>
-                                    <td>#@siparis.Id</td>
+                                    <td>#@siparis.SiparisId</td>
                                     <td>
-                                        <div><strong>@(siparis.Kullanici != null ? siparis.Kullanici.AdSoyad : "Misafir")</strong></div>
-                                        @if (siparis.Masa != null)
-                                        {
-                                            <small class="text-muted">Masa @siparis.Masa.MasaNumarasi.ToString("D2")</small>
-                                        }
+                                        <div><strong>@siparis.MusteriAdi</strong></div>
+                                        <small class="text-muted">@siparis.MasaBilgisi</small>
                                     </td>
                                     <td>@siparis.SiparisTarihi.ToString("dd.MM.yyyy HH:mm")</td>
                                     <td>
-                                        <div>@urunSayisi ürün</div>
-                                        @if (siparis.SiparisDetaylari != null && siparis.SiparisDetaylari.Any())
-                                        {
-                                            <small class="text-muted">
-                                                @string.Join(", ", siparis.SiparisDetaylari.Select(d => (d.Menu != null ? d.Menu.UrunAdi : "Ürün") + " x" + d.Adet))
-                                            </small>
+                                        <div>@siparis.ToplamUrunAdedi ürün</div>
+                                        @if (!string.IsNullOrWhiteSpace(siparis.UrunOzeti)) {
+                                            <small class="text-muted">@siparis.UrunOzeti</small>
                                         }
                                     </td>
                                     <td>₺@siparis.ToplamTutar.ToString("0.##")</td>
                                     <td>
-                                        @using (Html.BeginForm("DurumGuncelle", "Siparis", FormMethod.Post))
-                                        {
+                                        @using (Html.BeginForm("DurumGuncelle", "Siparis", FormMethod.Post)) {
                                             @Html.AntiForgeryToken()
-                                            <input type="hidden" name="id" value="@siparis.Id" />
+                                            <input type="hidden" name="id" value="@siparis.SiparisId" />
                                             <select name="durum" class="form-select form-select-sm">
-                                                <option value="Bekliyor" @(siparis.Durum == "Bekliyor" ? "selected" : "")>Bekliyor</option>
                                                 <option value="Hazırlanıyor" @(siparis.Durum == "Hazırlanıyor" ? "selected" : "")>Hazırlanıyor</option>
                                                 <option value="Tamamlandı" @(siparis.Durum == "Tamamlandı" ? "selected" : "")>Tamamlandı</option>
                                                 <option value="İptal edildi" @(siparis.Durum == "İptal edildi" ? "selected" : "")>İptal edildi</option>
@@ -110,10 +128,9 @@
                                 </tr>
                             }
                         }
-                        else
-                        {
+                        else {
                             <tr>
-                                <td colspan="6" class="text-center text-muted">Henüz sipariş bulunmuyor.</td>
+                                <td colspan="6" class="text-center text-muted">Sipariş bulunamadı.</td>
                             </tr>
                         }
                     </tbody>

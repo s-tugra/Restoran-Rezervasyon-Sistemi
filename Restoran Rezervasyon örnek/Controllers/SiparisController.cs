@@ -4,23 +4,19 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using Restoran_Rezervasyon_örnek.Models;
+using Restoran_Rezervasyon_örnek.ViewModels;
 
-namespace Restoran_Rezervasyon_örnek.Controllers
-{
-    public class SiparisController : Controller
-    {
+namespace Restoran_Rezervasyon_örnek.Controllers {
+    public class SiparisController : Controller {
         private AppDbContext db = new AppDbContext();
 
-        private bool AdminMi()
-        {
+        private bool AdminMi() {
             return Session["Rol"] != null && Session["Rol"].ToString() == "Admin";
         }
 
-        private List<SepetKalemi> SepetiGetir()
-        {
+        private List<SepetKalemi> SepetiGetir() {
             var sepet = Session["Sepet"] as List<SepetKalemi>;
-            if (sepet == null)
-            {
+            if (sepet == null) {
                 sepet = new List<SepetKalemi>();
                 Session["Sepet"] = sepet;
             }
@@ -28,20 +24,18 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpGet]
-        public ActionResult Index()
-        {
+        public ActionResult Index() {
             var sepet = SepetiGetir();
             ViewBag.Masalar = db.Masalar.OrderBy(x => x.MasaNumarasi).ToList();
 
-            if (Session["KullaniciId"] != null)
-            {
+            if (Session["KullaniciId"] != null) {
                 int kullaniciId = Convert.ToInt32(Session["KullaniciId"]);
                 ViewBag.GecmisSiparisler = db.Siparisler
-                    .Include(x => x.SiparisDetaylari)
+                    .Include(x => x.SiparisDetaylari.Select(d => d.Menu))
                     .Include(x => x.Masa)
                     .Where(x => x.KullaniciId == kullaniciId)
                     .OrderByDescending(x => x.SiparisTarihi)
-                    .Take(5)
+                    .Take(10)
                     .ToList();
             }
 
@@ -50,28 +44,35 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult SepeteEkle(int menuId)
-        {
+        public ActionResult SepeteEkle(int menuId, int adet = 1) {
+            if (Session["KullaniciId"] == null) {
+                TempData["SiparisHata"] = "Sepete ürün eklemek için önce hesabına giriş yapmalısın.";
+                return RedirectToAction("Login", "Account");
+            }
+
+            if (adet < 1) {
+                adet = 1;
+            }
+            if (adet > 20) {
+                adet = 20;
+            }
+
             var urun = db.Menuler.Find(menuId);
-            if (urun != null && urun.Durum == "Yayında")
-            {
+            if (urun != null && urun.Durum == "Yayında") {
                 var sepet = SepetiGetir();
                 var mevcut = sepet.FirstOrDefault(x => x.MenuId == menuId);
 
-                if (mevcut != null)
-                {
-                    mevcut.Adet++;
+                if (mevcut != null) {
+                    mevcut.Adet += adet;
                 }
-                else
-                {
-                    sepet.Add(new SepetKalemi
-                    {
+                else {
+                    sepet.Add(new SepetKalemi {
                         MenuId = urun.Id,
                         UrunAdi = urun.UrunAdi,
                         Kategori = urun.Kategori,
                         Aciklama = urun.Aciklama,
                         BirimFiyat = urun.Fiyat,
-                        Adet = 1
+                        Adet = adet
                     });
                 }
 
@@ -84,19 +85,15 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult AdetGuncelle(int menuId, int adet)
-        {
+        public ActionResult AdetGuncelle(int menuId, int adet) {
             var sepet = SepetiGetir();
             var kalem = sepet.FirstOrDefault(x => x.MenuId == menuId);
 
-            if (kalem != null)
-            {
-                if (adet <= 0)
-                {
+            if (kalem != null) {
+                if (adet <= 0) {
                     sepet.Remove(kalem);
                 }
-                else
-                {
+                else {
                     kalem.Adet = adet;
                 }
                 Session["Sepet"] = sepet;
@@ -107,12 +104,10 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult SepettenSil(int menuId)
-        {
+        public ActionResult SepettenSil(int menuId) {
             var sepet = SepetiGetir();
             var kalem = sepet.FirstOrDefault(x => x.MenuId == menuId);
-            if (kalem != null)
-            {
+            if (kalem != null) {
                 sepet.Remove(kalem);
                 Session["Sepet"] = sepet;
             }
@@ -122,17 +117,14 @@ namespace Restoran_Rezervasyon_örnek.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult SiparisOlustur(int? masaId)
-        {
-            if (Session["KullaniciId"] == null)
-            {
+        public ActionResult SiparisOlustur(int? masaId) {
+            if (Session["KullaniciId"] == null) {
                 TempData["SiparisHata"] = "Sipariş oluşturmak için önce hesabına giriş yapmalısın.";
                 return RedirectToAction("Login", "Account");
             }
 
             var sepet = SepetiGetir();
-            if (sepet == null || !sepet.Any())
-            {
+            if (sepet == null || !sepet.Any()) {
                 TempData["SiparisHata"] = "Sepetiniz boş. Önce menüden ürün ekleyin.";
                 return RedirectToAction("Index");
             }
@@ -141,14 +133,11 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             decimal toplamTutar = 0;
             var detaylar = new List<SiparisDetay>();
 
-            foreach (var kalem in sepet)
-            {
+            foreach (var kalem in sepet) {
                 var urun = db.Menuler.Find(kalem.MenuId);
-                if (urun != null)
-                {
+                if (urun != null) {
                     toplamTutar += urun.Fiyat * kalem.Adet;
-                    detaylar.Add(new SiparisDetay
-                    {
+                    detaylar.Add(new SiparisDetay {
                         MenuId = urun.Id,
                         Adet = kalem.Adet,
                         BirimFiyat = urun.Fiyat
@@ -156,19 +145,17 @@ namespace Restoran_Rezervasyon_örnek.Controllers
                 }
             }
 
-            if (!detaylar.Any())
-            {
+            if (!detaylar.Any()) {
                 TempData["SiparisHata"] = "Sepetteki ürünler bulunamadı.";
                 return RedirectToAction("Index");
             }
 
-            var yeniSiparis = new Siparis
-            {
+            var yeniSiparis = new Siparis {
                 KullaniciId = kullaniciId,
                 MasaId = masaId,
                 SiparisTarihi = DateTime.Now,
                 ToplamTutar = toplamTutar,
-                Durum = "Bekliyor",
+                Durum = "Hazırlanıyor",
                 SiparisDetaylari = detaylar
             };
 
@@ -181,39 +168,67 @@ namespace Restoran_Rezervasyon_örnek.Controllers
         }
 
         [HttpGet]
-        public ActionResult Yonetim()
-        {
-            if (!AdminMi())
-            {
+        public ActionResult Yonetim(string arama, string durum) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
-            var siparisler = db.Siparisler
+            var tumSiparisler = db.Siparisler
                 .Include(x => x.Kullanici)
                 .Include(x => x.Masa)
                 .Include(x => x.SiparisDetaylari.Select(d => d.Menu))
                 .OrderByDescending(x => x.SiparisTarihi)
                 .ToList();
 
-            ViewBag.BekleyenSayisi = siparisler.Count(x => x.Durum == "Bekliyor");
-            ViewBag.HazirlaniyorSayisi = siparisler.Count(x => x.Durum == "Hazırlanıyor");
-            ViewBag.TamamlandiSayisi = siparisler.Count(x => x.Durum == "Tamamlandı");
+            var filtrelenen = tumSiparisler.AsEnumerable();
 
-            return View(siparisler);
+            if (!string.IsNullOrWhiteSpace(arama)) {
+                string aranan = arama.Trim().ToLowerInvariant();
+                filtrelenen = filtrelenen.Where(x =>
+                    x.Id.ToString().Contains(aranan) ||
+                    (x.Kullanici != null && x.Kullanici.AdSoyad.ToLowerInvariant().Contains(aranan))
+                );
+            }
+
+            if (!string.IsNullOrWhiteSpace(durum) && durum != "Tüm durumlar") {
+                filtrelenen = filtrelenen.Where(x => x.Durum == durum);
+            }
+
+            var satirlar = filtrelenen.Select(s => new SiparisSatirViewModel {
+                SiparisId = s.Id,
+                MusteriAdi = s.Kullanici != null ? s.Kullanici.AdSoyad : "Misafir",
+                MasaBilgisi = s.Masa != null ? "Masa " + s.Masa.MasaNumarasi.ToString("D2") : "Gel-Al",
+                SiparisTarihi = s.SiparisTarihi,
+                ToplamUrunAdedi = s.SiparisDetaylari != null ? s.SiparisDetaylari.Sum(d => d.Adet) : 0,
+                UrunOzeti = s.SiparisDetaylari != null
+                    ? string.Join(", ", s.SiparisDetaylari.Select(d => (d.Menu != null ? d.Menu.UrunAdi : "Ürün") + " x" + d.Adet))
+                    : "",
+                ToplamTutar = s.ToplamTutar,
+                Durum = s.Durum
+            }).ToList();
+
+            var model = new SiparisIstatistikViewModel {
+                ToplamSiparis = tumSiparisler.Count,
+                HazirlaniyorSayisi = tumSiparisler.Count(x => x.Durum == "Hazırlanıyor"),
+                TamamlandiSayisi = tumSiparisler.Count(x => x.Durum == "Tamamlandı"),
+                IptalSayisi = tumSiparisler.Count(x => x.Durum == "İptal edildi"),
+                Arama = arama,
+                SeciliDurum = durum,
+                Siparisler = satirlar
+            };
+
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult DurumGuncelle(int id, string durum)
-        {
-            if (!AdminMi())
-            {
+        public ActionResult DurumGuncelle(int id, string durum) {
+            if (!AdminMi()) {
                 return RedirectToAction("Login", "Account");
             }
 
             var siparis = db.Siparisler.Find(id);
-            if (siparis != null && !string.IsNullOrWhiteSpace(durum))
-            {
+            if (siparis != null && (durum == "Hazırlanıyor" || durum == "Tamamlandı" || durum == "İptal edildi")) {
                 siparis.Durum = durum;
                 db.SaveChanges();
                 TempData["SiparisYonetimMesaj"] = "#" + id + " numaralı siparişin durumu '" + durum + "' olarak güncellendi.";
@@ -223,10 +238,8 @@ namespace Restoran_Rezervasyon_örnek.Controllers
             return RedirectToAction("Yonetim");
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing)
-            {
+        protected override void Dispose(bool disposing) {
+            if (disposing) {
                 db.Dispose();
             }
             base.Dispose(disposing);

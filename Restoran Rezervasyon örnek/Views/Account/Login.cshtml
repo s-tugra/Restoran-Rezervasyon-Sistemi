@@ -1,4 +1,8 @@
-﻿@section styles {
+﻿@{
+    ViewBag.Title = "Giriş Yap";
+}
+
+@section styles {
     <link href="@Url.Content("~/Content/Login.css")" rel="stylesheet" />
 }
 
@@ -11,23 +15,24 @@
                 Rezervasyon ve siparişlerini takip etmek için hesabına giriş yap.
             </p>
 
-            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
-            {
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post)) {
                 @Html.AntiForgeryToken()
-                if (TempData["SiparisHata"] != null)
-                {
+                if (TempData["KayitMesaj"] != null) {
+                    <div class="alert alert-success">@TempData["KayitMesaj"]</div>
+                }
+                if (TempData["SiparisHata"] != null) {
                     <div class="alert alert-warning">@TempData["SiparisHata"]</div>
                 }
                 @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 
-                <div class="form-group">
+                <div class="form-group mb-3">
                     <label for="kullaniciAdi">E-posta veya kullanıcı adı</label>
                     <input id="kullaniciAdi" name="KullaniciAdi"
                            type="text" class="form-control"
                            placeholder="E-posta adresini yaz" required />
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-3">
                     <label for="sifre">Şifre</label>
                     <input id="sifre" name="Sifre"
                            type="password" class="form-control"
@@ -40,7 +45,8 @@
             }
 
             <p class="login-note">
-                Rezervasyon oluşturmak için hesabınla giriş yapmalısın.
+                Hesabın yok mu?
+                <a href="@Url.Action("Register", "Account")">Hemen kayıt ol</a>
             </p>
 
             <a href="@Url.Action("Index", "Home")" class="login-home-link">

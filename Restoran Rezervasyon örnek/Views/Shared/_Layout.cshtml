@@ -1,13 +1,12 @@
 ﻿@{
     var sepet = Session["Sepet"] as System.Collections.Generic.List<Restoran_Rezervasyon_örnek.Models.SepetKalemi>;
     int sepetAdet = 0;
-    if (sepet != null)
-    {
-        foreach (var k in sepet)
-        {
+    if (sepet != null) {
+        foreach (var k in sepet) {
             sepetAdet += k.Adet;
         }
     }
+    bool adminMi = Session["Rol"] != null && Session["Rol"].ToString() == "Admin";
 }
 <!DOCTYPE html>
 <html>
@@ -39,11 +38,15 @@
                     <li class="nav-item">
                         @Html.ActionLink("Menü", "Index", "Menu", null, new { @class = "nav-link" })
                     </li>
-                    @if (Session["KullaniciId"] != null)
-                    {
+                    @if (Session["KullaniciId"] != null) {
                         <li class="nav-item">
                             @Html.ActionLink("Rezervasyon", "Create", "Rezervasyon", null, new { @class = "nav-link" })
                         </li>
+                        if (!adminMi) {
+                            <li class="nav-item">
+                                @Html.ActionLink("Rezervasyonlarım", "Rezervasyonlarim", "Rezervasyon", null, new { @class = "nav-link" })
+                            </li>
+                        }
                     }
                 </ul>
 
@@ -51,10 +54,8 @@
                     <li class="nav-item">
                         @Html.ActionLink(sepetAdet > 0 ? "Sepetim (" + sepetAdet + ")" : "Sepetim", "Index", "Siparis", null, new { @class = "nav-link" })
                     </li>
-                    @if (Session["KullaniciId"] != null)
-                    {
-                        if (Session["Rol"] != null && Session["Rol"].ToString() == "Admin")
-                        {
+                    @if (Session["KullaniciId"] != null) {
+                        if (adminMi) {
                             <li class="nav-item">
                                 <a href="@Url.Action("Index", "Admin")" class="nav-link nav-account-link">
                                     <svg class="nav-account-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -64,8 +65,7 @@
                                 </a>
                             </li>
                         }
-                        else
-                        {
+                        else {
                             <li class="nav-item">
                                 <a href="@Url.Action("Index", "Kullanici")" class="nav-link nav-account-link">
                                     <svg class="nav-account-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -77,13 +77,18 @@
                             </li>
                         }
                         <li class="nav-item">
-                            @Html.ActionLink("Çıkış Yap", "Logout", "Account", null, new { @class = "nav-link" })
+                            @using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "nav-logout-form" })) {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="nav-link nav-logout-btn">Çıkış Yap</button>
+                            }
                         </li>
                     }
-                    else
-                    {
+                    else {
                         <li class="nav-item">
                             @Html.ActionLink("Giriş Yap", "Login", "Account", null, new { @class = "nav-link" })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Kayıt Ol", "Register", "Account", null, new { @class = "nav-link nav-account-link" })
                         </li>
                     }
                 </ul>

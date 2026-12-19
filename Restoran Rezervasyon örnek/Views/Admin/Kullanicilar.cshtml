@@ -1,0 +1,116 @@
+﻿@model IEnumerable<Restoran_Rezervasyon_örnek.Models.Kullanici>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Kullanıcı Yönetimi";
+    string seciliRol = ViewBag.Rol as string;
+    int aktifAdminId = Session["KullaniciId"] != null ? Convert.ToInt32(Session["KullaniciId"]) : 0;
+}
+
+@section styles {
+    <link href="@Url.Content("~/Content/Masa.css")" rel="stylesheet" />
+}
+
+<div class="masa-page">
+    <div class="masa-page-heading">
+        <div>
+            <p class="home-eyebrow">YÖNETİM / KULLANICILAR</p>
+            <h1>Kullanıcı yönetimi</h1>
+            <p class="text-muted">Kayıtlı kullanıcıları görüntüle, rollerini güncelle veya kullanıcıyı sil.</p>
+        </div>
+
+        @Html.ActionLink("Admin paneline dön", "Index", "Admin", null,
+            new { @class = "btn btn-outline-secondary" })
+    </div>
+
+    @if (TempData["KullaniciMesaj"] != null) {
+        <div class="alert alert-success">@TempData["KullaniciMesaj"]</div>
+    }
+    @if (TempData["KullaniciHata"] != null) {
+        <div class="alert alert-danger">@TempData["KullaniciHata"]</div>
+    }
+
+    <div class="card masa-list-card">
+        <div class="card-body">
+            @using (Html.BeginForm("Kullanicilar", "Admin", FormMethod.Get)) {
+                <div class="row masa-filters">
+                    <div class="col-md-6 mb-3">
+                        <input type="search" name="arama" value="@ViewBag.Arama" class="form-control"
+                               placeholder="Ad soyad veya kullanıcı adı ara" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <select name="rol" class="form-control" onchange="this.form.submit()">
+                            <option value="Tüm roller" @(string.IsNullOrEmpty(seciliRol) || seciliRol == "Tüm roller" ? "selected" : "")>Tüm roller</option>
+                            <option value="Admin" @(seciliRol == "Admin" ? "selected" : "")>Admin</option>
+                            <option value="Kullanici" @(seciliRol == "Kullanici" ? "selected" : "")>Kullanici</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <button type="submit" class="btn btn-outline-secondary w-100">Filtrele</button>
+                    </div>
+                </div>
+            }
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad Soyad</th>
+                            <th>Kullanıcı Adı</th>
+                            <th>Rol</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any()) {
+                            foreach (var k in Model) {
+                                string yeniRol = k.Rol == "Admin" ? "Kullanici" : "Admin";
+                                string rolButonYazi = k.Rol == "Admin" ? "Kullanıcı yap" : "Admin yap";
+
+                                <tr>
+                                    <td>@k.Id</td>
+                                    <td><strong>@k.AdSoyad</strong></td>
+                                    <td>@k.KullaniciAdi</td>
+                                    <td>
+                                        <span class="table-status @(k.Rol == "Admin" ? "status-reserved" : "status-empty")">
+                                            @k.Rol
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (k.Id == aktifAdminId) {
+                                            <span class="text-muted small">Aktif admin</span>
+                                        }
+                                        else {
+                                            using (Html.BeginForm("RolGuncelle", "Admin", FormMethod.Post, new { style = "display:inline;" })) {
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@k.Id" />
+                                                <input type="hidden" name="rol" value="@yeniRol" />
+                                                <button type="submit" class="btn btn-sm btn-outline-primary">
+                                                    @rolButonYazi
+                                                </button>
+                                            }
+
+                                            using (Html.BeginForm("KullaniciSil", "Admin", FormMethod.Post, new { style = "display:inline;" })) {
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@k.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger ms-1"
+                                                        onclick="return confirm('@k.AdSoyad kullanıcısı silinsin mi?');">
+                                                    Sil
+                                                </button>
+                                            }
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">Kayıtlı kullanıcı bulunamadı.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
