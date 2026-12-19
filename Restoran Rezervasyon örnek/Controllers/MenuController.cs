@@ -144,6 +144,9 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
                 mevcutUrun.Kategori = menu.Kategori;
                 mevcutUrun.Aciklama = menu.Aciklama;
                 mevcutUrun.Durum = menu.Durum;
+                if (!string.IsNullOrWhiteSpace(menu.ResimYolu)) {
+                    mevcutUrun.ResimYolu = menu.ResimYolu.Trim();
+                }
 
                 db.SaveChanges();
                 return RedirectToAction("Yonetim");

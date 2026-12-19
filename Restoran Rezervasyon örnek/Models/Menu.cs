@@ -25,5 +25,8 @@ namespace Restoran_Rezervasyon_örnek.Models
         [Required]
         [StringLength(20)]
         public string Durum { get; set; }
+
+        [StringLength(255)]
+        public string ResimYolu { get; set; }
     }
 }

@@ -142,6 +142,10 @@
     <Compile Include="Migrations\202612071219158_IlkKurulum.Designer.cs">
       <DependentUpon>202612071219158_IlkKurulum.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612191333074_MenuResimYoluEklendi.cs" />
+    <Compile Include="Migrations\202612191333074_MenuResimYoluEklendi.Designer.cs">
+      <DependentUpon>202612191333074_MenuResimYoluEklendi.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\AppDbContext.cs" />
     <Compile Include="Models\Kullanici.cs" />
@@ -314,6 +318,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202612071219158_IlkKurulum.resx">
       <DependentUpon>202612071219158_IlkKurulum.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612191333074_MenuResimYoluEklendi.resx">
+      <DependentUpon>202612191333074_MenuResimYoluEklendi.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
