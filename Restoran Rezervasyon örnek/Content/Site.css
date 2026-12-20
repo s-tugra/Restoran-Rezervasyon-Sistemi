@@ -5,13 +5,6 @@
     padding-right: 15px;
 }
 
-/* Override the default bootstrap behavior where horizontal description lists 
-   will truncate terms that are too long to fit in the left column 
-*/
-.dl-horizontal dt {
-    white-space: normal;
-}
-
 /* Set width on the form input elements since they're 100% wide by default */
 input,
 select,
@@ -24,22 +17,6 @@ body {
     color: #333333;
 }
 
-.jumbotron {
-    background-color: #efe4d6;
-    border-radius: 6px;
-    margin-top: 20px;
-}
-
-    .jumbotron h1,
-    .panel h3,
-    .well h2 {
-        color: #65382e;
-    }
-
-    .jumbotron p {
-        color: #514b45;
-    }
-
 .btn-primary {
     background-color: #8b3f32;
     border-color: #8b3f32;
@@ -51,32 +28,6 @@ body {
         border-color: #713126;
     }
 
-.panel {
-    background-color: #ffffff;
-    border: 1px solid #e5ded5;
-    border-radius: 6px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.panel-body {
-    padding: 20px;
-}
-
-.well {
-    background-color: #ffffff;
-    border-color: #e5ded5;
-    border-radius: 6px;
-}
-
-@media (max-width: 767px) {
-    .jumbotron {
-        padding: 25px 20px;
-    }
-
-        .jumbotron h1 {
-            font-size: 30px;
-        }
-}
 .navbar.navbar-dark.bg-dark {
     background-color: #65382e !important;
 }
@@ -321,8 +272,7 @@ body {
         margin: 0;
     }
 
-    .featured-dish-info strong,
-    .menu-price {
+    .featured-dish-info strong {
         color: #8b3f32;
         font-size: 18px;
     }
@@ -344,42 +294,6 @@ body {
     .menu-heading > p:last-child {
         color: #716960;
     }
-
-.menu-card {
-    background-color: #ffffff;
-    border: 1px solid #e5ded5;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(50, 35, 25, 0.06);
-    margin-bottom: 18px;
-    min-height: 190px;
-    padding: 22px;
-}
-
-.menu-category {
-    background-color: #f3e9df;
-    border-radius: 12px;
-    color: #713b30;
-    display: inline-block;
-    font-size: 12px;
-    margin-bottom: 14px;
-    padding: 5px 10px;
-}
-
-.menu-card h3 {
-    color: #503128;
-    font-size: 20px;
-    margin: 0 0 8px;
-}
-
-.menu-card p {
-    color: #716960;
-    min-height: 44px;
-}
-
-.menu-price {
-    display: block;
-    margin-top: 12px;
-}
 
 .reservation-callout {
     align-items: center;
@@ -426,4 +340,44 @@ body {
         gap: 16px;
         padding: 22px;
     }
+}
+
+.site-footer {
+    color: #716960;
+    font-size: 14px;
+    padding: 12px 0 24px;
+}
+
+    .site-footer h5 {
+        color: #503128;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+.site-footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .site-footer-links li {
+        margin-bottom: 4px;
+    }
+
+    .site-footer-links a {
+        color: #65382e;
+        text-decoration: none;
+    }
+
+        .site-footer-links a:hover {
+            color: #8b3f32;
+            text-decoration: underline;
+        }
+
+.site-footer-bottom {
+    border-top: 1px solid #e5ded5;
+    margin-top: 8px;
+    padding-top: 12px;
+    font-size: 13px;
 }

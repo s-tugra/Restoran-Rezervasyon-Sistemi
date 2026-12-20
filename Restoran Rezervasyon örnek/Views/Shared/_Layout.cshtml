@@ -98,8 +98,30 @@
     <div class="container body-content">
         @RenderBody()
         <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - Sofra Restoran | CIF-205 dönem projesi</p>
+        <footer class="site-footer">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>Sofra Restoran</h5>
+                    <p class="mb-0">Günlük taze lezzetler ve sıcak bir sofra deneyimi.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Hızlı Bağlantılar</h5>
+                    <ul class="site-footer-links">
+                        <li>@Html.ActionLink("Ana Sayfa", "Index", "Home")</li>
+                        <li>@Html.ActionLink("Menü", "Index", "Menu")</li>
+                        <li>@Html.ActionLink("İletişim", "Contact", "Home")</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>İletişim</h5>
+                    <p class="mb-1">Çukurova / Adana</p>
+                    <p class="mb-1">Her gün 10:00 - 22:00</p>
+                    <p class="mb-0">0322 000 00 00</p>
+                </div>
+            </div>
+            <div class="site-footer-bottom">
+                <p class="mb-0">&copy; Sofra Restoran</p>
+            </div>
         </footer>
     </div>
 

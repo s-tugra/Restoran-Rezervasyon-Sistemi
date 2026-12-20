@@ -182,7 +182,6 @@
     <Content Include="Content\Menu.css" />
     <Content Include="Content\MenuForm.css" />
     <Content Include="Content\MenuYonetim.css" />
-    <Content Include="Content\Restaurant.css" />
     <Content Include="Content\Rezervasyon.css" />
     <Content Include="Content\RezervasyonYonetim.css" />
     <Content Include="Content\Siparis.css" />
