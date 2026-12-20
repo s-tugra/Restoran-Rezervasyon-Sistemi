@@ -45,6 +45,7 @@
 
 .menu-item-visual {
     align-items: flex-end;
+    background: linear-gradient(135deg, #8b4c38, #d8a374);
     color: #fff;
     display: flex;
     height: 210px;
@@ -81,30 +82,6 @@
         border-radius: 14px;
         padding: 5px 10px;
     }
-
-.visual-soup {
-    background: linear-gradient(135deg, #c78245, #e7c28c);
-}
-
-.visual-manti {
-    background: linear-gradient(135deg, #8b4c38, #d8a374);
-}
-
-.visual-grill {
-    background: linear-gradient(135deg, #66734d, #b8a36c);
-}
-
-.visual-pasta {
-    background: linear-gradient(135deg, #ad6740, #e2b875);
-}
-
-.visual-dessert {
-    background: linear-gradient(135deg, #78534d, #c79b86);
-}
-
-.visual-drink {
-    background: linear-gradient(135deg, #69836c, #c4cb91);
-}
 
 .menu-item-body {
     padding: 18px;

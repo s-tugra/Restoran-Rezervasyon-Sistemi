@@ -69,43 +69,28 @@
         @if (Model != null && Model.Any()) {
             foreach (var urun in Model) {
                 string kategoriKodu = "anayemek";
-                string gorselSinifi = "visual-grill";
-                string adKucuk = (urun.UrunAdi ?? "").ToLowerInvariant();
 
                 if (urun.Kategori == "Çorba" || urun.Kategori == "Çorbalar") {
                     kategoriKodu = "corba";
-                    gorselSinifi = "visual-soup";
                 }
                 else if (urun.Kategori == "Başlangıç") {
                     kategoriKodu = "baslangic";
-                    gorselSinifi = "visual-soup";
                 }
                 else if (urun.Kategori == "Ana yemek" || urun.Kategori == "Ana Yemekler") {
                     kategoriKodu = "anayemek";
-                    if (adKucuk.Contains("mantı") || adKucuk.Contains("manti")) {
-                        gorselSinifi = "visual-manti";
-                    }
-                    else if (adKucuk.Contains("makarna")) {
-                        gorselSinifi = "visual-pasta";
-                    }
-                    else {
-                        gorselSinifi = "visual-grill";
-                    }
                 }
                 else if (urun.Kategori == "Tatlı" || urun.Kategori == "Tatlılar") {
                     kategoriKodu = "tatli";
-                    gorselSinifi = "visual-dessert";
                 }
                 else if (urun.Kategori == "İçecek" || urun.Kategori == "İçecekler") {
                     kategoriKodu = "icecek";
-                    gorselSinifi = "visual-drink";
                 }
 
                 string gorselYolu = !string.IsNullOrWhiteSpace(urun.ResimYolu) ? urun.ResimYolu : null;
 
                 <div class="col-md-4 mb-4 menu-filter-item" data-category="@kategoriKodu">
                     <article class="menu-item-card">
-                        <div class="menu-item-visual @gorselSinifi @(gorselYolu != null ? "has-image" : "")">
+                        <div class="menu-item-visual @(gorselYolu != null ? "has-image" : "")">
                             @if (gorselYolu != null) {
                                 <img src="@Url.Content(gorselYolu)" alt="@urun.UrunAdi" class="menu-item-photo" loading="lazy" />
                             }
