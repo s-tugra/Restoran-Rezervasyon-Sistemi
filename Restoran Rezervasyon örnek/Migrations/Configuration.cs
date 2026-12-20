@@ -35,28 +35,6 @@
                 new Masa { MasaNumarasi = 5, Kapasite = 8, Bolum = "Teras", Durum = "Boş" }
             );
 
-            // Eski kayıtlarda kalan Müsait veya Bakımda durumlarını Boş olarak güncelle
-            foreach (var eskiMasa in context.Masalar.Where(m => m.Durum == "Müsait" || m.Durum == "Bakımda").ToList())
-            {
-                eskiMasa.Durum = "Boş";
-            }
-
-            // Eski seed'den kalan VIP masaları varsa temizle
-            var vipMasalar = context.Masalar.Where(m => m.Bolum == "VIP").ToList();
-            if (vipMasalar.Any())
-            {
-                var vipIds = vipMasalar.Select(m => m.Id).ToList();
-                foreach (var r in context.Rezervasyonlar.Where(r => r.MasaId.HasValue && vipIds.Contains(r.MasaId.Value)))
-                {
-                    r.MasaId = null;
-                }
-                foreach (var s in context.Siparisler.Where(s => s.MasaId.HasValue && vipIds.Contains(s.MasaId.Value)))
-                {
-                    s.MasaId = null;
-                }
-                context.Masalar.RemoveRange(vipMasalar);
-            }
-
             context.Menuler.AddOrUpdate(
                 u => u.UrunAdi,
                 new Menu { UrunAdi = "Mercimek Çorbası", Fiyat = 90m, Kategori = "Çorba", Aciklama = "Tereyağlı ve kıtır ekmekli süzme mercimek çorbası", Durum = "Yayında", ResimYolu = "~/Content/Images/Menu/mercimek-corbasi.jpg" },
@@ -121,14 +99,13 @@
 
             // İlişkili tablolar için önce üstteki kayıtların ID'lerini oluştur
             context.SaveChanges();
-
-            // Gerçek ID'leri veritabanından çek (Foreign Key hatası almamak için)
+ 
             var ahmet = context.Kullanicilar.FirstOrDefault(k => k.KullaniciAdi == "ahmet");
             var zeynep = context.Kullanicilar.FirstOrDefault(k => k.KullaniciAdi == "zeynep");
             var masa2 = context.Masalar.FirstOrDefault(m => m.MasaNumarasi == 2);
             var masa3 = context.Masalar.FirstOrDefault(m => m.MasaNumarasi == 3);
 
-            // 4. Örnek Rezervasyonlar (Tablo boşsa ekle)
+            // 4. Örnek Rezervasyonlar 
             if (!context.Rezervasyonlar.Any() && ahmet != null && zeynep != null && masa2 != null && masa3 != null)
             {
                 context.Rezervasyonlar.Add(new Rezervasyon
@@ -160,7 +137,7 @@
                 context.SaveChanges();
             }
 
-            // 5. Örnek Siparişler ve Sipariş Detayları (Tablo boşsa ekle)
+            // 5. Örnek Siparişler ve Sipariş Detayları 
             if (!context.Siparisler.Any() && ahmet != null && zeynep != null && masa2 != null)
             {
                 var corba = context.Menuler.FirstOrDefault(m => m.UrunAdi == "Mercimek Çorbası");
@@ -175,7 +152,7 @@
                     var siparis1 = new Siparis
                     {
                         SiparisTarihi = DateTime.Now.AddHours(-2),
-                        ToplamTutar = 910m, // (2x320) + (2x45) + (1x180)
+                        ToplamTutar = 910m, 
                         Durum = "Tamamlandı",
                         KullaniciId = ahmet.Id,
                         MasaId = masa2.Id
@@ -184,10 +161,10 @@
                     var siparis2 = new Siparis
                     {
                         SiparisTarihi = DateTime.Now.AddMinutes(-20),
-                        ToplamTutar = 390m, // (1x90) + (1x260) + (1x40)
+                        ToplamTutar = 390m, 
                         Durum = "Hazırlanıyor",
                         KullaniciId = zeynep.Id,
-                        MasaId = null // Gel-al sipariş örneği
+                        MasaId = null 
                     };
 
                     context.Siparisler.Add(siparis1);

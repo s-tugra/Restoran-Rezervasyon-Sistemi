@@ -103,7 +103,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
             }
 
             ViewBag.VarsayilanAdSoyad = Session["AdSoyad"] != null ? Session["AdSoyad"].ToString() : "";
-            ViewBag.Masalar = db.Masalar.Where(x => x.Bolum != "VIP").OrderBy(x => x.MasaNumarasi).ToList();
+            ViewBag.Masalar = db.Masalar.OrderBy(x => x.MasaNumarasi).ToList();
             return View();
         }
 
@@ -160,7 +160,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
                     .ToList();
 
                 var uygunMasa = db.Masalar
-                    .Where(x => x.Bolum != "VIP" && x.Kapasite >= rezervasyon.KisiSayisi && !doluMasaIdleri.Contains(x.Id))
+                    .Where(x => x.Kapasite >= rezervasyon.KisiSayisi && !doluMasaIdleri.Contains(x.Id))
                     .OrderBy(x => x.Kapasite)
                     .ThenBy(x => x.MasaNumarasi)
                     .FirstOrDefault();
@@ -186,7 +186,7 @@ namespace Restoran_Rezervasyon_örnek.Controllers {
             }
 
             ViewBag.VarsayilanAdSoyad = rezervasyon.AdSoyad;
-            ViewBag.Masalar = db.Masalar.Where(x => x.Bolum != "VIP").OrderBy(x => x.MasaNumarasi).ToList();
+            ViewBag.Masalar = db.Masalar.OrderBy(x => x.MasaNumarasi).ToList();
             return View(rezervasyon);
         }
 

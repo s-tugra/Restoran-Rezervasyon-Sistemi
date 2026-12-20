@@ -35,7 +35,7 @@ namespace Restoran_Rezervasyon_örnek.Models
         [StringLength(20)]
         public string Durum { get; set; } = "Beklemede";
 
-        // İlişkiler (Foreign Keys)
+        // İlişkiler 
         public int? KullaniciId { get; set; }
 
         [ForeignKey("KullaniciId")]
