@@ -27,13 +27,12 @@ namespace Restoran_Rezervasyon_örnek.Models
         [ForeignKey("KullaniciId")]
         public virtual Kullanici Kullanici { get; set; }
 
-        // Hangi masaya ait? (İsteğe bağlı / gel-al olursa boş kalabilir)
+        // Hangi masaya ait? 
         public int? MasaId { get; set; }
 
         [ForeignKey("MasaId")]
         public virtual Masa Masa { get; set; }
 
-        // Bu fişin içindeki ürün satırları (1 Sipariş -> Çok Detay)
         public virtual ICollection<SiparisDetay> SiparisDetaylari { get; set; }
     }
 }
