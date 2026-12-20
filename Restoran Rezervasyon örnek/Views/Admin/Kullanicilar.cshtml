@@ -17,9 +17,6 @@
             <h1>Kullanıcı yönetimi</h1>
             <p class="text-muted">Kayıtlı kullanıcıları görüntüle, rollerini güncelle veya kullanıcıyı sil.</p>
         </div>
-
-        @Html.ActionLink("Admin paneline dön", "Index", "Admin", null,
-            new { @class = "btn btn-outline-secondary" })
     </div>
 
     @if (TempData["KullaniciMesaj"] != null) {
