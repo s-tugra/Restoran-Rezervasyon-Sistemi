@@ -49,6 +49,11 @@
     color: #80571c;
 }
 
+.status-cancelled {
+    background-color: #fde8e8;
+    color: #9b2c2c;
+}
+
 @media (max-width: 767px) {
     .rezervasyon-admin-heading {
         align-items: flex-start;
