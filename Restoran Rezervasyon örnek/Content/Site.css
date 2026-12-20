@@ -195,7 +195,7 @@ body {
     .featured-dish-art.has-photo > span {
         position: absolute;
         top: 12px;
-        left: 12px;
+        left: 12px; 
         z-index: 2;
     }
 

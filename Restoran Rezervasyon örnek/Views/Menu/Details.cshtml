@@ -2,30 +2,6 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = Model.UrunAdi;
-    string gorselSinifi = "visual-grill";
-    string adKucuk = (Model.UrunAdi ?? "").ToLowerInvariant();
-
-    if (Model.Kategori == "Çorba" || Model.Kategori == "Çorbalar" || Model.Kategori == "Başlangıç") {
-        gorselSinifi = "visual-soup";
-    }
-    else if (Model.Kategori == "Ana yemek" || Model.Kategori == "Ana Yemekler") {
-        if (adKucuk.Contains("mantı") || adKucuk.Contains("manti")) {
-            gorselSinifi = "visual-manti";
-        }
-        else if (adKucuk.Contains("makarna")) {
-            gorselSinifi = "visual-pasta";
-        }
-        else {
-            gorselSinifi = "visual-grill";
-        }
-    }
-    else if (Model.Kategori == "Tatlı" || Model.Kategori == "Tatlılar") {
-        gorselSinifi = "visual-dessert";
-    }
-    else if (Model.Kategori == "İçecek" || Model.Kategori == "İçecekler") {
-        gorselSinifi = "visual-drink";
-    }
-
     string gorselYolu = !string.IsNullOrWhiteSpace(Model.ResimYolu) ? Model.ResimYolu : null;
 }
 
@@ -41,7 +17,7 @@
     <div class="card shadow-sm overflow-hidden">
         <div class="row g-0">
             <div class="col-md-5">
-                <div class="menu-item-visual @gorselSinifi @(gorselYolu != null ? "has-image" : "") h-100" style="min-height: 240px;">
+                <div class="menu-item-visual @(gorselYolu != null ? "has-image" : "") h-100" style="min-height: 240px;">
                     @if (gorselYolu != null) {
                         <img src="@Url.Content(gorselYolu)" alt="@Model.UrunAdi" class="menu-item-photo" />
                     }
